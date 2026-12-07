@@ -552,23 +552,28 @@ h1 span{background-size:180% 100%;animation:gradientShift 7s ease-in-out infinit
 }
 
 /* Mouvement premium */
-.intro-overlay{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 42%,#102542 0,#07111f 44%,#050d18 100%);display:grid;place-items:center;overflow:hidden;clip-path:inset(0)}
+.intro-overlay{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 42%,#102542 0,#07111f 44%,#050d18 100%);display:grid;grid-template:1fr / 1fr;place-items:center;overflow:hidden;clip-path:inset(0)}
 .intro-overlay.done{animation:introExit .9s cubic-bezier(.76,0,.24,1) forwards;pointer-events:none}
 .intro-overlay::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(154,177,210,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(154,177,210,.04) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(circle at center,#000 0,transparent 72%)}
-.intro-aurora{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(61,111,255,.3),rgba(84,214,155,.08) 38%,transparent 68%);filter:blur(35px);animation:introAurora 2.4s ease-in-out forwards}
-.intro-inner{position:relative;display:flex;align-items:center;flex-direction:column;text-align:center;z-index:1}
-.intro-mark{position:relative;width:78px;height:78px;display:grid;place-items:center;margin-bottom:20px;opacity:0;animation:introMark .8s cubic-bezier(.2,.8,.2,1) .08s forwards}
+.intro-aurora{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(61,111,255,.22),rgba(84,214,155,.05) 32%,transparent 62%);animation:introAurora 2.4s ease-in-out forwards;pointer-events:none}
+.intro-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(154,177,210,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(154,177,210,.055) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(circle at 50% 50%,#000 0,transparent 65%);pointer-events:none}
+.intro-inner{grid-area:1 / 1;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;z-index:1;width:100%}
+.intro-mark{position:relative;width:112px;height:78px;display:grid;place-items:center;margin-bottom:20px;opacity:0;animation:introMark .8s cubic-bezier(.2,.8,.2,1) .08s forwards}
+.intro-mark::before,.intro-mark::after{content:"";position:absolute;left:50%;top:50%;pointer-events:none}
+.intro-mark::before{width:220px;height:1px;background:linear-gradient(90deg,transparent,rgba(111,155,255,.28),transparent);transform:translate(-50%,-50%)}
+.intro-mark::after{width:1px;height:112px;background:linear-gradient(180deg,transparent,rgba(111,155,255,.2),transparent);transform:translate(-50%,-50%)}
+.intro-cross{position:absolute;width:62px;height:62px;border:1px solid rgba(111,155,255,.2);border-radius:50%;box-shadow:0 0 0 8px rgba(61,111,255,.025)}
 .intro-mark img{width:50px;height:50px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 0 28px rgba(111,155,255,.55))}
-.intro-ring{position:absolute;inset:0;border:1px solid rgba(111,155,255,.42);border-radius:50%;border-right-color:transparent;border-bottom-color:rgba(84,214,155,.6);animation:introSpin 1.2s cubic-bezier(.5,0,.2,1) .15s both}
-.intro-word{display:flex;align-items:baseline;justify-content:center;gap:1px;font-family:Manrope,Inter,sans-serif;font-size:42px;font-weight:750;letter-spacing:-.075em;color:#f5f9ff;line-height:1}
+
+.intro-word{display:flex;align-items:baseline;justify-content:center;gap:1px;font-family:Manrope,Inter,sans-serif;font-size:46px;font-weight:750;letter-spacing:-.075em;color:#f5f9ff;line-height:1}
 .intro-word span{display:inline-block;opacity:0;transform:translateY(55%);animation:introLetter .55s cubic-bezier(.2,.8,.2,1) forwards}
 .intro-word span:nth-child(1){animation-delay:.24s}.intro-word span:nth-child(2){animation-delay:.3s}.intro-word span:nth-child(3){animation-delay:.36s}.intro-word span:nth-child(4){animation-delay:.42s}.intro-word span:nth-child(5){animation-delay:.48s}
-.intro-tagline{margin:17px 0 0;color:#7f96ad;font:600 8.5px/1.5 Inter,sans-serif;letter-spacing:.22em;opacity:0;animation:introTag .6s ease .7s forwards}
+.intro-tagline{margin:17px 0 0;color:#8ca4bc;font:600 9px/1.5 Inter,sans-serif;letter-spacing:.18em;opacity:0;animation:introTag .6s ease .7s forwards}
 .intro-tagline span{color:var(--blue);opacity:.9}
-.intro-progress{width:120px;height:1px;background:rgba(154,177,210,.16);margin-top:24px;overflow:hidden;opacity:0;animation:introTag .4s ease .8s forwards}
+.intro-progress{width:148px;height:1px;background:rgba(154,177,210,.15);margin-top:26px;overflow:hidden;opacity:0;animation:introTag .4s ease .8s forwards}
 .intro-progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));transform:scaleX(0);transform-origin:left;animation:introProgress 1.05s cubic-bezier(.2,.8,.2,1) .85s forwards}
 @keyframes introMark{0%{opacity:0;transform:scale(.7)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
-@keyframes introSpin{0%{transform:rotate(-160deg) scale(.7);opacity:0}100%{transform:rotate(210deg) scale(1);opacity:1}}
+
 @keyframes introLetter{to{opacity:1;transform:none}}
 @keyframes introTag{to{opacity:1}}
 @keyframes introProgress{to{transform:scaleX(1)}}
