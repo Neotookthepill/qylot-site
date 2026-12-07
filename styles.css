@@ -602,3 +602,13 @@ h1 span{background-size:180% 100%;animation:gradientShift 7s ease-in-out infinit
 /* Secours : l'intro ne doit jamais bloquer la page si le JS est en cache. */
 .intro-overlay{animation:introFallback .01s linear 2.75s forwards}
 @keyframes introFallback{to{clip-path:inset(0 0 100% 0);pointer-events:none}}
+
+/* Version sobre : moins d'effets, plus de tenue */
+.intro-overlay,.cursor-glow{display:none!important}
+.marquee-track{animation:none!important;flex-wrap:wrap;justify-content:center;gap:12px 26px;width:auto}
+.marquee-track span::before{display:none}
+.before-card.slide-left,.after-card.slide-right{transform:none!important}
+[data-tilt]{transform:none!important}
+.feature-card:hover,.price-card:hover,.module-card:hover{transform:translateY(-2px)}
+.trust-strip{margin-top:22px}
+@media(max-width:720px){.trust-strip{font-size:9px;gap:7px 12px}}
