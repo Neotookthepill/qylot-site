@@ -13,11 +13,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261207j" />
+  <link rel="stylesheet" href="styles.css?v=20261207l" />
   <style>.hero::after{display:none!important}</style>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="intro-overlay" id="intro" aria-hidden="true"><div class="intro-inner"><img src="assets/qylot-logo.png" alt="" /><span>Qylot</span><i></i></div></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
@@ -48,8 +50,8 @@
           <h1>Pilotez vos chantiers.<br /><span>Maîtrisez votre marge.</span></h1>
           <p class="lead">Qylot réunit vos ventes, votre planning, vos équipes, vos photos et vos commissions. Pour que le soir, vous sachiez enfin ce qui vous reste.</p>
           <div class="hero-actions">
-            <a class="button primary" href="mailto:contact@qylot.fr?subject=Demande%20de%20d%C3%A9mo%20Qylot">Voir Qylot en action <span aria-hidden="true">→</span></a>
-            <a class="button ghost" href="#fonctionnalites">Voir les fonctions</a>
+            <a data-magnetic class="button primary" href="mailto:contact@qylot.fr?subject=Demande%20de%20d%C3%A9mo%20Qylot">Voir Qylot en action <span aria-hidden="true">→</span></a>
+            <a data-magnetic class="button ghost" href="#fonctionnalites">Voir les fonctions</a>
           </div>
           <p class="micro-proof">Sans engagement · Démonstration personnalisée · Données hébergées en Europe</p>
           <div class="hero-note"><span class="hero-note-line"></span><span>Conçu avec des entreprises du bâtiment</span></div>
@@ -78,7 +80,10 @@
 
     <section class="logos-strip" aria-label="Conçu pour les métiers du bâtiment">
       <div class="container strip-inner">
-        <span>Électricité</span><span>Plomberie</span><span>Rénovation</span><span>Toiture</span><span>Menuiserie</span>
+        <div class="marquee-track">
+          <span>Électricité</span><span>Plomberie</span><span>Rénovation</span><span>Toiture</span><span>Menuiserie</span><span>Chauffage</span><span>Isolation</span><span>Peinture</span>
+          <span aria-hidden="true">Électricité</span><span aria-hidden="true">Plomberie</span><span aria-hidden="true">Rénovation</span><span aria-hidden="true">Toiture</span><span aria-hidden="true">Menuiserie</span><span aria-hidden="true">Chauffage</span><span aria-hidden="true">Isolation</span><span aria-hidden="true">Peinture</span>
+        </div>
       </div>
     </section>
 
@@ -101,11 +106,11 @@
           <p>Ce n’est pas un nouvel outil de plus. C’est la fin des allers-retours entre le terrain, le bureau et les chiffres.</p>
         </div>
         <div class="before-grid">
-          <div class="before-card">
+          <div class="before-card slide-left">
             <p class="before-label">Sans Qylot</p>
             <p class="before-quote">Le chantier avance.<br />Le bureau ressaisit.<br /><span>Le soir, personne ne sait.</span></p>
           </div>
-          <div class="after-card">
+          <div class="after-card slide-right">
             <p class="before-label">Avec Qylot</p>
             <p class="before-quote">Le terrain remonte.<br />Le bureau voit.<br /><span>Vous décidez.</span></p>
           </div>
@@ -132,12 +137,12 @@
           <p>Les fonctions réellement disponibles aujourd’hui, celles que vos équipes utilisent du lundi au vendredi.</p>
         </div>
         <div class="feature-grid current-grid">
-          <article class="feature-card accent-blue reveal"><div class="feature-icon">↗</div><h3>Ventes & commissions</h3><p>Chiffre d’affaires, règlements, objectifs et commissions par commercial, avec les statuts qui comptent vraiment.</p></article>
-          <article class="feature-card accent-green reveal"><div class="feature-icon">◫</div><h3>Planning & chantiers</h3><p>Interventions, équipes, jours supplémentaires, statuts et suivi des chantiers au même endroit.</p></article>
-          <article class="feature-card accent-sand reveal"><div class="feature-icon">◉</div><h3>Photos & preuves</h3><p>Photos avant, pendant et après, ajoutées depuis le terrain et conservées avec le chantier.</p></article>
-          <article class="feature-card accent-amber reveal"><div class="feature-icon">◌</div><h3>Équipe & terrain</h3><p>Techniciens, sous-traitants, notes de chantier et heures supplémentaires accessibles simplement.</p></article>
-          <article class="feature-card accent-violet reveal"><div class="feature-icon">◎</div><h3>Clients & prospection</h3><p>Fiches clients, historique, prospects et suivi commercial sans ressaisie.</p></article>
-          <article class="feature-card accent-sand reveal"><div class="feature-icon">▦</div><h3>Stock & rapports</h3><p>Besoins chantier, stock et exports pour garder une vision claire de l’activité.</p></article>
+          <article data-tilt class="feature-card accent-blue reveal"><div class="feature-icon">↗</div><h3>Ventes & commissions</h3><p>Chiffre d’affaires, règlements, objectifs et commissions par commercial, avec les statuts qui comptent vraiment.</p></article>
+          <article data-tilt class="feature-card accent-green reveal"><div class="feature-icon">◫</div><h3>Planning & chantiers</h3><p>Interventions, équipes, jours supplémentaires, statuts et suivi des chantiers au même endroit.</p></article>
+          <article data-tilt class="feature-card accent-sand reveal"><div class="feature-icon">◉</div><h3>Photos & preuves</h3><p>Photos avant, pendant et après, ajoutées depuis le terrain et conservées avec le chantier.</p></article>
+          <article data-tilt class="feature-card accent-amber reveal"><div class="feature-icon">◌</div><h3>Équipe & terrain</h3><p>Techniciens, sous-traitants, notes de chantier et heures supplémentaires accessibles simplement.</p></article>
+          <article data-tilt class="feature-card accent-violet reveal"><div class="feature-icon">◎</div><h3>Clients & prospection</h3><p>Fiches clients, historique, prospects et suivi commercial sans ressaisie.</p></article>
+          <article data-tilt class="feature-card accent-sand reveal"><div class="feature-icon">▦</div><h3>Stock & rapports</h3><p>Besoins chantier, stock et exports pour garder une vision claire de l’activité.</p></article>
         </div>
         <p class="current-note">Toutes ces fonctions sont disponibles aujourd’hui. Les évolutions futures ne figurent pas sur cette page.</p>
       </div>
@@ -150,9 +155,9 @@
       <div class="container">
         <div class="section-heading centered"><p class="eyebrow">Tarifs</p><h2>Un tarif simple.<br />Des options utiles.</h2><p>Les prix ci-dessous sont indicatifs. La démo permet de définir le bon niveau.</p></div>
         <div class="pricing-grid">
-          <article class="price-card reveal"><p class="plan">Essentiel</p><p class="price">59 €<small> HT / mois</small></p><p class="plan-desc">Pour démarrer et structurer l’activité.</p><ul><li>1 à 3 utilisateurs</li><li>Ventes et clients</li><li>Planning et chantiers</li><li>Photos et équipes</li><li>10 Go de stockage photo</li></ul><a class="button outline" href="mailto:contact@qylot.fr?subject=Qylot%20Essentiel">Demander une démo</a></article>
-          <article class="price-card featured reveal"><span class="popular">Recommandé</span><p class="plan">Équipe</p><p class="price">99 €<small> HT / mois</small></p><p class="plan-desc">Pour les équipes qui grandissent.</p><ul><li>4 à 8 utilisateurs</li><li>Tout Essentiel</li><li>Commissions et objectifs</li><li>Stock et prospection</li><li>30 Go de stockage photo</li></ul><a class="button primary" href="mailto:contact@qylot.fr?subject=Qylot%20%C3%89quipe">Demander une démo</a></article>
-          <article class="price-card reveal"><p class="plan">Entreprise</p><p class="price">139 €<small> HT / mois</small></p><p class="plan-desc">Pour piloter plusieurs équipes.</p><ul><li>9 à 15 utilisateurs</li><li>Tout Équipe</li><li>Rôles et permissions</li><li>Accompagnement dédié</li><li>100 Go de stockage photo</li></ul><a class="button outline" href="mailto:contact@qylot.fr?subject=Qylot%20Entreprise">Demander une démo</a></article>
+          <article data-tilt class="price-card reveal"><p class="plan">Essentiel</p><p class="price">59 €<small> HT / mois</small></p><p class="plan-desc">Pour démarrer et structurer l’activité.</p><ul><li>1 à 3 utilisateurs</li><li>Ventes et clients</li><li>Planning et chantiers</li><li>Photos et équipes</li><li>10 Go de stockage photo</li></ul><a class="button outline" href="mailto:contact@qylot.fr?subject=Qylot%20Essentiel">Demander une démo</a></article>
+          <article data-tilt class="price-card featured reveal"><span class="popular">Recommandé</span><p class="plan">Équipe</p><p class="price">99 €<small> HT / mois</small></p><p class="plan-desc">Pour les équipes qui grandissent.</p><ul><li>4 à 8 utilisateurs</li><li>Tout Essentiel</li><li>Commissions et objectifs</li><li>Stock et prospection</li><li>30 Go de stockage photo</li></ul><a data-magnetic class="button primary" href="mailto:contact@qylot.fr?subject=Qylot%20%C3%89quipe">Demander une démo</a></article>
+          <article data-tilt class="price-card reveal"><p class="plan">Entreprise</p><p class="price">139 €<small> HT / mois</small></p><p class="plan-desc">Pour piloter plusieurs équipes.</p><ul><li>9 à 15 utilisateurs</li><li>Tout Équipe</li><li>Rôles et permissions</li><li>Accompagnement dédié</li><li>100 Go de stockage photo</li></ul><a class="button outline" href="mailto:contact@qylot.fr?subject=Qylot%20Entreprise">Demander une démo</a></article>
         </div>
         <div class="pricing-options">
           <div><b>Stockage supplémentaire</b><span>+25 Go : 9 € HT/mois</span><span>+100 Go : 29 € HT/mois</span></div>
@@ -174,7 +179,7 @@
         <p class="eyebrow">Passer à l’action</p>
         <h2>Et si vous saviez enfin<br />où vous gagnez de l’argent ?</h2>
         <p>Une démo de 30 minutes suffit pour voir Qylot avec vos propres cas d’usage.</p>
-        <a class="button primary" href="mailto:contact@qylot.fr?subject=Demande%20de%20d%C3%A9mo%20Qylot">Réserver ma démo <span aria-hidden="true">→</span></a>
+        <a data-magnetic class="button primary" href="mailto:contact@qylot.fr?subject=Demande%20de%20d%C3%A9mo%20Qylot">Réserver ma démo <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
