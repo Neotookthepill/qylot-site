@@ -142,7 +142,7 @@ seeMore?.addEventListener('click', () => {
 const intro = document.getElementById('intro');
 if (intro) {
   if (reduced) intro.classList.add('done');
-  else setTimeout(() => intro.classList.add('done'), 950);
+  else setTimeout(() => intro.classList.add('done'), 2200);
 }
 
 // Halo qui suit la souris
