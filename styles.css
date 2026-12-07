@@ -453,3 +453,8 @@ section[id], [id]{scroll-margin-top:92px}
   #faq{padding-bottom:34px}
 }
 .hero::after{display:none!important}
+.roadmap-note{display:flex;align-items:flex-start;gap:10px;margin:-14px 0 22px;padding:11px 14px;border:1px solid rgba(242,189,104,.28);background:rgba(242,189,104,.07);border-radius:10px;color:#d8c39d;font-size:11.5px;line-height:1.55}
+.roadmap-note b{color:#f2d7a5}
+.roadmap-dot{width:7px;height:7px;border-radius:50%;background:#f2bd68;margin-top:5px;flex:none;box-shadow:0 0 0 4px rgba(242,189,104,.1)}
+.soon-badge{color:#8be5bc!important;background:rgba(84,214,155,.1)!important;border-color:rgba(84,214,155,.28)!important}
+@media(max-width:720px){.roadmap-note{font-size:11px;margin-top:-6px}}
