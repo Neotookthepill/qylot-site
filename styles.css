@@ -466,3 +466,7 @@ section[id], [id]{scroll-margin-top:92px}
 .pricing-options b{font-size:11px;color:#dce9f7;margin-bottom:3px}
 .pricing-options span{font-size:10.5px;color:#8fa5bc;line-height:1.45}
 @media(max-width:720px){.pricing-options{grid-template-columns:1fr;gap:7px}.pricing-options>div{padding:10px 12px}}
+.nav-login{display:inline-flex;align-items:center;gap:5px;color:#dce9f7!important;font-weight:600;padding:8px 2px;border-bottom:1px solid transparent}
+.nav-login:hover{border-bottom-color:var(--blue)}
+.nav-login span{color:var(--blue);font-size:12px}
+@media(max-width:720px){.nav-login{padding:11px 10px;border:0;color:#cfe0f7!important}.nav-login:hover{background:rgba(255,255,255,.05)}}
