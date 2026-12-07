@@ -1,5 +1,7 @@
 const nav = document.getElementById('main-nav');
 const menu = document.querySelector('.menu-button');
+const header = document.querySelector('.site-header');
+
 menu?.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   menu.setAttribute('aria-expanded', String(open));
@@ -8,4 +10,62 @@ nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
   nav.classList.remove('open');
   menu?.setAttribute('aria-expanded', 'false');
 }));
+
+const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 12);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+
 document.getElementById('year').textContent = String(new Date().getFullYear());
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealItems = document.querySelectorAll('.reveal, [data-reveal]');
+if ('IntersectionObserver' in window && !reduced) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+  revealItems.forEach((el) => io.observe(el));
+} else {
+  revealItems.forEach((el) => el.classList.add('in'));
+}
+
+const counters = document.querySelectorAll('[data-count]');
+const animateCounter = (el) => {
+  const target = Number(el.dataset.count || 0);
+  if (reduced) { el.textContent = String(target); return; }
+  const duration = 900;
+  const start = performance.now();
+  const tick = (now) => {
+    const p = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = String(Math.round(target * eased));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+if ('IntersectionObserver' in window) {
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.7 });
+  counters.forEach((el) => counterObserver.observe(el));
+} else {
+  counters.forEach(animateCounter);
+}
+
+const progress = document.querySelector('.scroll-progress');
+const onProgress = () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (progress) progress.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+};
+onProgress();
+window.addEventListener('scroll', onProgress, { passive: true });
+window.addEventListener('resize', onProgress);
