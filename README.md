@@ -1,5 +1,11 @@
 # Site vitrine Qylot
 
+## Site en ligne
+
+https://neotookthepill.github.io/qylot-site/
+
+Le site est publié automatiquement par GitHub Pages depuis la branche `main`.
+
 Site statique autonome : `index.html`, `styles.css`, `script.js`, `assets/`.
 
 ## Tester en local
