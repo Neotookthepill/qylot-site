@@ -98,20 +98,6 @@ document.querySelectorAll('.showcase-tab').forEach((tab) => {
   });
 });
 
-const heroImg = document.querySelector('.hero-screen-media img');
-document.querySelectorAll('[data-hero-screen]').forEach((tab) => {
-  tab.addEventListener('click', () => {
-    const key = tab.dataset.heroScreen;
-    if (!heroImg || !key) return;
-    heroImg.style.opacity = '0';
-    window.setTimeout(() => {
-      heroImg.src = `assets/app/${key === 'ventes' ? 'sales-white-2026' : 'dashboard-white-2026'}.jpg`;
-      heroImg.alt = key === 'ventes' ? 'Aperçu réel de la page Ventes Qylot' : 'Aperçu réel du tableau de bord Qylot';
-      heroImg.style.opacity = '1';
-    }, 150);
-  });
-});
-
 
 // Parallaxe douce du hero : mouvement lié au scroll, désactivé si mouvement réduit.
 const heroScreen = document.querySelector('.hero-screen');
@@ -138,3 +124,50 @@ seeMore?.addEventListener('click', () => {
   seeMore.firstChild.textContent = open ? 'Voir moins ' : 'Voir plus ';
 });
 
+
+
+// Démo produit du hero : trois séquences, pause et navigation.
+const player = document.querySelector('[data-hero-player]');
+if (player) {
+  const scenes = Array.from(player.querySelectorAll('.hero-scene'));
+  const buttons = Array.from(document.querySelectorAll('[data-hero-scene]'));
+  const caption = player.querySelector('[data-hero-caption]');
+  const progress = player.querySelector('[data-hero-progress]');
+  const pause = player.querySelector('[data-hero-pause]');
+  const copy = {
+    dashboard: ['Vue d’ensemble', 'Ce qui compte aujourd’hui.'],
+    ventes: ['Ventes', 'Chaque euro, chaque commission.'],
+    chantiers: ['Chantiers', 'Le terrain et le bureau, reliés.'],
+  };
+  let current = 0, timer = null, playing = !reduced;
+  const show = (index, user = false) => {
+    current = (index + scenes.length) % scenes.length;
+    const key = scenes[current].dataset.scene;
+    scenes.forEach((scene, i) => scene.classList.toggle('active', i === current));
+    buttons.forEach((button, i) => {
+      const active = i === current;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-selected', String(active));
+    });
+    if (caption) caption.innerHTML = `${copy[key][0]}<span>${copy[key][1]}</span>`;
+    if (progress) {
+      progress.classList.remove('run');
+      void progress.offsetWidth;
+      if (playing) progress.classList.add('run');
+    }
+    if (user) restart();
+  };
+  const restart = () => {
+    clearTimeout(timer);
+    if (playing) timer = setTimeout(() => { show(current + 1); restart(); }, 4800);
+  };
+  buttons.forEach((button, i) => button.addEventListener('click', () => { show(i, true); if (pause) { playing = true; pause.textContent = 'Pause'; pause.setAttribute('aria-label','Mettre la démo en pause'); } }));
+  if (pause) pause.addEventListener('click', () => {
+    playing = !playing;
+    pause.textContent = playing ? 'Pause' : 'Lecture';
+    pause.setAttribute('aria-label', playing ? 'Mettre la démo en pause' : 'Lancer la démo');
+    progress?.classList.toggle('run', playing);
+    if (playing) { show(current); restart(); } else { clearTimeout(timer); }
+  });
+  if (!reduced) { restart(); } else { show(0); }
+}

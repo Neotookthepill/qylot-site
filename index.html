@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261207t" />
+  <link rel="stylesheet" href="styles.css?v=20261207u" />
   <style>.hero::after{display:none!important}</style>
 </head>
 <body>
@@ -55,12 +55,26 @@
               <span class="screen-url">app.qylot.fr / tableau de bord</span>
               <span class="screen-live">● live</span>
             </div>
-            <div class="hero-screen-media">
-              <img src="assets/app/dashboard-white-2026.jpg" alt="Aperçu réel du tableau de bord Qylot" fetchpriority="high" />
+            <div class="hero-screen-media hero-player" data-hero-player>
+              <div class="hero-scene active" data-scene="dashboard">
+                <img src="assets/app/dashboard-white-2026.jpg" alt="Tableau de bord Qylot : ventes, priorités et activité chantiers" fetchpriority="high" />
+              </div>
+              <div class="hero-scene" data-scene="ventes">
+                <img src="assets/app/sales-white-2026.jpg" alt="Page Ventes Qylot : chiffre d’affaires et commissions" loading="lazy" />
+              </div>
+              <div class="hero-scene" data-scene="chantiers">
+                <img src="assets/app/dashboard-white-2026.jpg" alt="Activité chantiers et suivi terrain dans Qylot" loading="lazy" />
+              </div>
+              <div class="hero-player-ui">
+                <div class="hero-player-caption" data-hero-caption>Vue d’ensemble<span>Ce qui compte aujourd’hui.</span></div>
+                <div class="hero-player-progress"><i data-hero-progress></i></div>
+              </div>
+              <button class="hero-pause" type="button" data-hero-pause aria-label="Mettre la démo en pause">Pause</button>
             </div>
-            <div class="hero-screen-tabs" role="tablist" aria-label="Aperçus de l’application">
-              <button class="hero-screen-tab active" type="button" role="tab" aria-selected="true" data-hero-screen="tableau-de-bord">Tableau de bord</button>
-              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-screen="ventes">Ventes</button>
+            <div class="hero-screen-tabs" role="tablist" aria-label="Séquences de la démo">
+              <button class="hero-screen-tab active" type="button" role="tab" aria-selected="true" data-hero-scene="dashboard">01 Tableau de bord</button>
+              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-scene="ventes">02 Ventes</button>
+              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-scene="chantiers">03 Chantiers</button>
             </div>
             <div class="screen-caption"><span>Aperçu réel de l’interface</span><span>Données anonymisées</span></div>
           </div>
@@ -189,6 +203,6 @@
     <div class="container footer-bottom"><span>© <span id="year">2026</span> Qylot. Tous droits réservés.</span><span>Conçu pour les entreprises du bâtiment.</span></div>
   </footer>
 
-  <script src="script.js?v=20261207t"></script>
+  <script src="script.js?v=20261207u"></script>
 </body>
 </html>
