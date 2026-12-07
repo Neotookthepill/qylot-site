@@ -612,3 +612,7 @@ h1 span{background-size:180% 100%;animation:gradientShift 7s ease-in-out infinit
 .feature-card:hover,.price-card:hover,.module-card:hover{transform:translateY(-2px)}
 .trust-strip{margin-top:22px}
 @media(max-width:720px){.trust-strip{font-size:9px;gap:7px 12px}}
+/* Bandeau métiers statique et lisible */
+.strip-inner{overflow:visible!important;mask-image:none!important;justify-content:center!important}
+.marquee-track{justify-content:center!important;flex-wrap:wrap!important;width:auto!important;gap:10px 26px!important}
+@media(max-width:720px){.marquee-track{gap:7px 17px!important;font-size:8.5px!important}}

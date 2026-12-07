@@ -13,11 +13,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261207r" />
+  <link rel="stylesheet" href="styles.css?v=20261207t" />
   <style>.hero::after{display:none!important}</style>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#contenu" aria-label="Qylot, accueil"><img src="assets/qylot-logo.png" alt="" /><span>Qylot</span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-login" href="https://kylot-preview.onrender.com/login">Se connecter <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="mailto:contact@qylot.fr?subject=Demande%20de%20d%C3%A9mo%20Qylot">Demander une démo</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
   <main id="contenu">
     <section class="hero" data-reveal>
       <div class="hero-glow" aria-hidden="true"></div>
@@ -175,6 +189,6 @@
     <div class="container footer-bottom"><span>© <span id="year">2026</span> Qylot. Tous droits réservés.</span><span>Conçu pour les entreprises du bâtiment.</span></div>
   </footer>
 
-  <script src="script.js?v=20261207r"></script>
+  <script src="script.js?v=20261207t"></script>
 </body>
 </html>
