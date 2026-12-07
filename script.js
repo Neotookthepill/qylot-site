@@ -126,48 +126,21 @@ seeMore?.addEventListener('click', () => {
 
 
 
-// Démo produit du hero : trois séquences, pause et navigation.
-const player = document.querySelector('[data-hero-player]');
-if (player) {
-  const scenes = Array.from(player.querySelectorAll('.hero-scene'));
-  const buttons = Array.from(document.querySelectorAll('[data-hero-scene]'));
-  const caption = player.querySelector('[data-hero-caption]');
-  const progress = player.querySelector('[data-hero-progress]');
-  const pause = player.querySelector('[data-hero-pause]');
-  const copy = {
-    dashboard: ['Vue d’ensemble', 'Ce qui compte aujourd’hui.'],
-    ventes: ['Ventes', 'Chaque euro, chaque commission.'],
-    chantiers: ['Chantiers', 'Le terrain et le bureau, reliés.'],
-  };
-  let current = 0, timer = null, playing = !reduced;
-  const show = (index, user = false) => {
-    current = (index + scenes.length) % scenes.length;
-    const key = scenes[current].dataset.scene;
-    scenes.forEach((scene, i) => scene.classList.toggle('active', i === current));
-    buttons.forEach((button, i) => {
-      const active = i === current;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-selected', String(active));
-    });
-    if (caption) caption.innerHTML = `${copy[key][0]}<span>${copy[key][1]}</span>`;
-    if (progress) {
-      progress.classList.remove('run');
-      void progress.offsetWidth;
-      if (playing) progress.classList.add('run');
-    }
-    if (user) restart();
-  };
-  const restart = () => {
-    clearTimeout(timer);
-    if (playing) timer = setTimeout(() => { show(current + 1); restart(); }, 4800);
-  };
-  buttons.forEach((button, i) => button.addEventListener('click', () => { show(i, true); if (pause) { playing = true; pause.textContent = 'Pause'; pause.setAttribute('aria-label','Mettre la démo en pause'); } }));
-  if (pause) pause.addEventListener('click', () => {
-    playing = !playing;
-    pause.textContent = playing ? 'Pause' : 'Lecture';
-    pause.setAttribute('aria-label', playing ? 'Mettre la démo en pause' : 'Lancer la démo');
-    progress?.classList.toggle('run', playing);
-    if (playing) { show(current); restart(); } else { clearTimeout(timer); }
-  });
-  if (!reduced) { restart(); } else { show(0); }
-}
+
+
+// Bascule simple des captures du hero.
+const heroImage = document.getElementById('hero-screen-image');
+const heroTabs = Array.from(document.querySelectorAll('[data-hero-image]'));
+const heroSources = {
+  dashboard: { src: 'assets/app/dashboard-white-2026.jpg', alt: 'Tableau de bord Qylot en thème clair' },
+  ventes: { src: 'assets/app/sales-white-2026.jpg', alt: 'Page Ventes Qylot en thème clair' },
+  chantiers: { src: 'assets/app/dashboard-white-2026.jpg', alt: 'Activité chantiers dans Qylot' },
+};
+heroTabs.forEach((tab) => tab.addEventListener('click', () => {
+  const data = heroSources[tab.dataset.heroImage];
+  if (!heroImage || !data) return;
+  heroTabs.forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+  tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+  heroImage.style.opacity = '0';
+  setTimeout(() => { heroImage.src = data.src; heroImage.alt = data.alt; heroImage.style.opacity = '1'; }, 140);
+}));

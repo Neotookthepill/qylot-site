@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261207u" />
+  <link rel="stylesheet" href="styles.css?v=20261207y" />
   <style>.hero::after{display:none!important}</style>
 </head>
 <body>
@@ -55,51 +55,17 @@
               <span class="screen-url">app.qylot.fr / tableau de bord</span>
               <span class="screen-live">● live</span>
             </div>
-            <div class="hero-screen-media hero-player" data-hero-player>
-              <div class="hero-scene active" data-scene="dashboard">
-                <img src="assets/app/dashboard-white-2026.jpg" alt="Tableau de bord Qylot : ventes, priorités et activité chantiers" fetchpriority="high" />
-              </div>
-              <div class="hero-scene" data-scene="ventes">
-                <img src="assets/app/sales-white-2026.jpg" alt="Page Ventes Qylot : chiffre d’affaires et commissions" loading="lazy" />
-              </div>
-              <div class="hero-scene" data-scene="chantiers">
-                <img src="assets/app/dashboard-white-2026.jpg" alt="Activité chantiers et suivi terrain dans Qylot" loading="lazy" />
-              </div>
-              <div class="hero-player-ui">
-                <div class="hero-player-caption" data-hero-caption>Vue d’ensemble<span>Ce qui compte aujourd’hui.</span></div>
-                <div class="hero-player-progress"><i data-hero-progress></i></div>
-              </div>
-              <button class="hero-pause" type="button" data-hero-pause aria-label="Mettre la démo en pause">Pause</button>
+            <div class="hero-screen-media">
+              <img id="hero-screen-image" src="assets/app/dashboard-white-2026.jpg" alt="Tableau de bord Qylot en thème clair" fetchpriority="high" />
             </div>
-            <div class="hero-screen-tabs" role="tablist" aria-label="Séquences de la démo">
-              <button class="hero-screen-tab active" type="button" role="tab" aria-selected="true" data-hero-scene="dashboard">01 Tableau de bord</button>
-              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-scene="ventes">02 Ventes</button>
-              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-scene="chantiers">03 Chantiers</button>
+            <div class="hero-screen-tabs" role="tablist" aria-label="Aperçus de l’application">
+              <button class="hero-screen-tab active" type="button" role="tab" aria-selected="true" data-hero-image="dashboard">Tableau de bord</button>
+              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-image="ventes">Ventes</button>
+              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-image="chantiers">Chantiers</button>
             </div>
             <div class="screen-caption"><span>Aperçu réel de l’interface</span><span>Données anonymisées</span></div>
           </div>
-          <div class="floating-card"><span class="float-icon">✓</span><div><b>Chantier terminé</b><small>Photos et statut synchronisés</small></div></div>
         </div>
-      </div>
-    </section>
-
-    <section class="logos-strip" aria-label="Conçu pour les métiers du bâtiment">
-      <div class="container strip-inner">
-        <div class="marquee-track">
-          <span>Électricité</span><span>Plomberie</span><span>Rénovation</span><span>Toiture</span><span>Menuiserie</span><span>Chauffage</span><span>Isolation</span><span>Peinture</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="emotion" data-reveal>
-      <div class="container emotion-inner">
-        <p class="eyebrow">Le vrai quotidien</p>
-        <div class="emotion-lines">
-          <p><span>Un devis signé</span> n’est pas de l’argent gagné.</p>
-          <p><span>Une équipe occupée</span> n’est pas une équipe rentable.</p>
-          <p><span>Un chantier fini</span> n’est pas un chantier réussi.</p>
-        </div>
-        <p class="emotion-close">Qylot relie le terrain, les équipes et l’argent.<br />Pour que vos décisions arrêtent d’être des suppositions.</p>
       </div>
     </section>
 
@@ -157,9 +123,9 @@
 
     <section class="section section-alt" id="tarifs" data-reveal>
       <div class="container">
-        <div class="section-heading centered"><p class="eyebrow">Tarifs</p><h2>Un tarif simple.<br />Des options utiles.</h2><p>Les prix ci-dessous sont indicatifs. La démo permet de définir le bon niveau.</p></div>
+        <div class="section-heading centered"><p class="eyebrow">Tarifs</p><h2>Un prix clair.<br /><em>Pas de surprise.</em></h2><p>Choisissez votre équipe. Le stockage est inclus. Les options sont à la carte.</p></div>
         <div class="pricing-grid">
-          <article class="price-card reveal"><p class="plan">Essentiel</p><p class="price">59,99,99 €<small> HT / mois</small></p><p class="plan-desc">Pour démarrer et structurer l’activité.</p><ul><li>1 à 3 utilisateurs</li><li>Ventes et clients</li><li>Planning et chantiers</li><li>Photos et équipes</li><li>10 Go de stockage photo</li></ul><a class="button outline" href="mailto:contact@qylot.fr?subject=Qylot%20Essentiel">Demander une démo</a></article>
+          <article class="price-card reveal"><p class="plan">Essentiel</p><p class="price">59,99 €<small> HT / mois</small></p><p class="plan-desc">Pour démarrer et structurer l’activité.</p><ul><li>1 à 3 utilisateurs</li><li>Ventes et clients</li><li>Planning et chantiers</li><li>Photos et équipes</li><li>10 Go de stockage photo</li></ul><a class="button outline" href="mailto:contact@qylot.fr?subject=Qylot%20Essentiel">Demander une démo</a></article>
           <article class="price-card featured reveal"><span class="popular">Recommandé</span><p class="plan">Équipe</p><p class="price">99,99 €<small> HT / mois</small></p><p class="plan-desc">Pour les équipes qui grandissent.</p><ul><li>4 à 8 utilisateurs</li><li>Tout Essentiel</li><li>Commissions et objectifs</li><li>Stock et prospection</li><li>30 Go de stockage photo</li></ul><a class="button primary" href="mailto:contact@qylot.fr?subject=Qylot%20%C3%89quipe">Demander une démo</a></article>
           <article class="price-card reveal"><p class="plan">Entreprise</p><p class="price">139,99 €<small> HT / mois</small></p><p class="plan-desc">Pour piloter plusieurs équipes.</p><ul><li>9 à 15 utilisateurs</li><li>Tout Équipe</li><li>Rôles et permissions</li><li>Accompagnement dédié</li><li>100 Go de stockage photo</li></ul><a class="button outline" href="mailto:contact@qylot.fr?subject=Qylot%20Entreprise">Demander une démo</a></article>
         </div>
@@ -203,6 +169,6 @@
     <div class="container footer-bottom"><span>© <span id="year">2026</span> Qylot. Tous droits réservés.</span><span>Conçu pour les entreprises du bâtiment.</span></div>
   </footer>
 
-  <script src="script.js?v=20261207u"></script>
+  <script src="script.js?v=20261207y"></script>
 </body>
 </html>
