@@ -533,3 +533,20 @@ h1 span{background-size:180% 100%;animation:gradientShift 7s ease-in-out infinit
  .before-quote{font-size:clamp(20px,6.1vw,26px)}
  .more-grid{grid-template-columns:1fr;gap:10px}
 }
+
+/* Niveau premium : confiance et mise en route */
+.section-heading h2 em{font-style:normal;color:var(--green)}
+.trust-strip{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px solid rgba(154,177,210,.12);color:#8298b0;font-size:10px;font-weight:600;letter-spacing:.04em}
+.trust-strip i{width:3px;height:3px;border-radius:50%;background:#516984}
+.trust-strip span{white-space:nowrap}
+.onboarding-strip{display:grid;grid-template-columns:1fr repeat(3,1.2fr);gap:15px;align-items:start;border-top:1px solid rgba(154,177,210,.13);margin-top:24px;padding-top:18px}
+.onboarding-strip .eyebrow{margin:0;color:#6f9bff}
+.onboarding-strip>div{display:flex;flex-direction:column;gap:4px}
+.onboarding-strip b{font-size:11px;color:#dce8f6;font-weight:650}
+.onboarding-strip span{font-size:10.5px;line-height:1.5;color:#8da3ba}
+.pricing-note{margin-top:16px}
+@media(max-width:720px){
+ .trust-strip{gap:9px 14px;font-size:8.5px;margin-top:19px}
+ .onboarding-strip{grid-template-columns:1fr;gap:10px}
+ .onboarding-strip>div{display:grid;grid-template-columns:100px 1fr;gap:8px;align-items:baseline}
+}
