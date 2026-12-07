@@ -89,7 +89,7 @@ document.querySelectorAll('.showcase-tab').forEach((tab) => {
     });
     showcase.classList.add('switching');
     window.setTimeout(() => {
-      showcaseImage.src = `assets/app/${key}.jpg`;
+      showcaseImage.src = `assets/app/${key === 'ventes' ? 'app-sales-light' : 'app-dashboard-light'}.jpg?v=light1`;
       showcaseImage.alt = `Aperçu ${screenMap[key].label} Qylot`;
       showcaseUrl.textContent = screenMap[key].url;
       showcaseLabel.textContent = screenMap[key].label;
@@ -105,7 +105,7 @@ document.querySelectorAll('[data-hero-screen]').forEach((tab) => {
     if (!heroImg || !key) return;
     heroImg.style.opacity = '0';
     window.setTimeout(() => {
-      heroImg.src = `assets/app/${key}.jpg`;
+      heroImg.src = `assets/app/${key === 'ventes' ? 'app-sales-light' : 'app-dashboard-light'}.jpg?v=light1`;
       heroImg.alt = key === 'ventes' ? 'Aperçu réel de la page Ventes Qylot' : 'Aperçu réel du tableau de bord Qylot';
       heroImg.style.opacity = '1';
     }, 150);

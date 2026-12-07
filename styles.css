@@ -452,3 +452,4 @@ section[id], [id]{scroll-margin-top:92px}
   .faq-list details{padding:15px 0}
   #faq{padding-bottom:34px}
 }
+.hero::after{display:none!important}
