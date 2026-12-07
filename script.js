@@ -111,3 +111,20 @@ document.querySelectorAll('[data-hero-screen]').forEach((tab) => {
     }, 150);
   });
 });
+
+
+// Parallaxe douce du hero : mouvement lié au scroll, désactivé si mouvement réduit.
+const heroScreen = document.querySelector('.hero-screen');
+if (heroScreen && !reduced) {
+  let ticking = false;
+  const parallax = () => {
+    const rect = heroScreen.getBoundingClientRect();
+    const progress = Math.max(-1, Math.min(1, (innerHeight / 2 - rect.top) / innerHeight));
+    heroScreen.style.transform = `perspective(1200px) rotateY(${progress * -1.5}deg) rotateX(${progress * 1.1}deg) translateY(${progress * -5}px)`;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(parallax); ticking = true; }
+  }, { passive: true });
+  parallax();
+}
