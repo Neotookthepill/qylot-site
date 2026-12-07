@@ -579,3 +579,7 @@ h1 span{background-size:180% 100%;animation:gradientShift 7s ease-in-out infinit
  .intro-overlay{display:none}.cursor-glow{display:none}.marquee-track{animation:none}.hero-glow{animation:none}
  .before-card.slide-left,.after-card.slide-right{transform:none}
 }
+
+/* Secours : l'intro ne doit jamais bloquer la page si le JS est en cache. */
+.intro-overlay{animation:introFallback .01s linear 1.35s forwards}
+@keyframes introFallback{to{opacity:0;visibility:hidden;pointer-events:none}}
