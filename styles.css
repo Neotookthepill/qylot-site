@@ -458,3 +458,6 @@ section[id], [id]{scroll-margin-top:92px}
 .roadmap-dot{width:7px;height:7px;border-radius:50%;background:#f2bd68;margin-top:5px;flex:none;box-shadow:0 0 0 4px rgba(242,189,104,.1)}
 .soon-badge{color:#8be5bc!important;background:rgba(84,214,155,.1)!important;border-color:rgba(84,214,155,.28)!important}
 @media(max-width:720px){.roadmap-note{font-size:11px;margin-top:-6px}}
+.current-grid .feature-card{min-height:175px}
+.current-note{margin:22px 0 0;color:#7f95ad;font-size:10.5px;max-width:620px}
+@media(max-width:720px){.current-grid{grid-template-columns:1fr}.current-grid .feature-card{min-height:0}}
