@@ -502,3 +502,34 @@ h1 span{background-size:180% 100%;animation:gradientShift 7s ease-in-out infinit
  .emotion-close{font-size:12.5px;margin-top:21px}
 }
 @media (prefers-reduced-motion:reduce){body,h1 span{animation:none}.emotion-lines p span::after{transition:none}}
+
+/* Avant / Après + Voir plus */
+.before-after{position:relative;padding:54px 0;background:radial-gradient(circle at 15% 0%,rgba(255,143,112,.055),transparent 30%),#0a1728;border-top:1px solid rgba(154,177,210,.1);border-bottom:1px solid rgba(154,177,210,.1)}
+.before-after h2 em{font-style:normal;color:var(--green)}
+.before-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.before-card,.after-card{border-radius:14px;padding:22px 24px;border:1px solid rgba(154,177,210,.16);background:rgba(255,255,255,.018)}
+.before-card{opacity:.75}
+.after-card{border-color:rgba(84,214,155,.3);background:linear-gradient(145deg,rgba(84,214,155,.1),rgba(111,155,255,.05))}
+.before-label{font-size:9px;text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:#8da3ba;margin:0 0 17px}
+.after-card .before-label{color:#77e5b5}
+.before-quote{font-family:Manrope,Inter,sans-serif;font-size:clamp(21px,2.3vw,29px);line-height:1.3;letter-spacing:-.035em;font-weight:600;color:#e8f0fa;margin:0}
+.before-card .before-quote{color:#a6b8ca}
+.before-quote span{color:#ff9f82}
+.after-card .before-quote span{color:var(--green)}
+.see-more-wrap{margin-top:13px}
+.see-more-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:rgba(255,255,255,.025);color:#dbe8f6;border-radius:8px;padding:8px 12px;font:600 11px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.see-more-btn:hover{border-color:var(--blue);background:rgba(111,155,255,.08)}
+.see-more-btn span{color:var(--blue);transition:transform .3s}
+.see-more-btn[aria-expanded=true] span{transform:rotate(180deg)}
+.see-more-content{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease,margin .45s ease;margin-top:0;overflow:hidden}
+.see-more-content>div{overflow:hidden}
+.see-more-content.open{grid-template-rows:1fr;opacity:1;margin-top:17px}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid rgba(154,177,210,.14);padding-top:17px}
+.more-grid b{font-size:12px;color:#e2edf8}.more-grid p{font-size:11.5px;line-height:1.55;color:#94a9bf;margin:6px 0 0}
+@media(max-width:720px){
+ .before-after{padding:42px 0}
+ .before-grid{grid-template-columns:1fr;gap:7px}
+ .before-card,.after-card{padding:17px 18px}
+ .before-quote{font-size:clamp(20px,6.1vw,26px)}
+ .more-grid{grid-template-columns:1fr;gap:10px}
+}

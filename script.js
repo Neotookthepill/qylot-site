@@ -128,3 +128,12 @@ if (heroScreen && !reduced) {
   }, { passive: true });
   parallax();
 }
+
+const seeMore = document.querySelector('[data-see-more]');
+const moreContent = document.getElementById('see-more-content');
+seeMore?.addEventListener('click', () => {
+  const open = seeMore.getAttribute('aria-expanded') !== 'true';
+  seeMore.setAttribute('aria-expanded', String(open));
+  moreContent?.classList.toggle('open', open);
+  seeMore.firstChild.textContent = open ? 'Voir moins ' : 'Voir plus ';
+});
