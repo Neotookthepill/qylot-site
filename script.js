@@ -97,3 +97,17 @@ document.querySelectorAll('.showcase-tab').forEach((tab) => {
     }, 160);
   });
 });
+
+const heroImg = document.querySelector('.hero-screen-media img');
+document.querySelectorAll('[data-hero-screen]').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const key = tab.dataset.heroScreen;
+    if (!heroImg || !key) return;
+    heroImg.style.opacity = '0';
+    window.setTimeout(() => {
+      heroImg.src = `assets/app/${key}.jpg`;
+      heroImg.alt = key === 'ventes' ? 'Aperçu réel de la page Ventes Qylot' : 'Aperçu réel du tableau de bord Qylot';
+      heroImg.style.opacity = '1';
+    }, 150);
+  });
+});

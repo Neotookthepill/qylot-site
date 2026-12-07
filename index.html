@@ -29,7 +29,6 @@
         <span></span><span></span><span></span>
       </button>
       <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
-        <a href="#produit">Produit</a>
         <a href="#modules">Modules</a>
         <a href="#tarifs">Tarifs</a>
         <a href="#faq">FAQ</a>
@@ -48,7 +47,7 @@
           <p class="lead">Qylot réunit vos ventes, votre planning, vos équipes, vos photos et vos commissions. Vous savez enfin ce qui rapporte — et ce qui coûte.</p>
           <div class="hero-actions">
             <a class="button primary" href="mailto:contact@qylot.fr?subject=Demande%20de%20d%C3%A9mo%20Qylot">Demander une démo <span aria-hidden="true">→</span></a>
-            <a class="button ghost" href="#produit">Découvrir Qylot</a>
+            <a class="button ghost" href="#modules">Découvrir Qylot</a>
           </div>
           <p class="micro-proof">Sans engagement · Démonstration personnalisée · Données hébergées en Europe</p>
           <div class="hero-note"><span class="hero-note-line"></span><span>Conçu avec des entreprises du bâtiment</span></div>
@@ -64,6 +63,10 @@
             <div class="hero-screen-media">
               <img src="assets/app/tableau-de-bord.jpg" alt="Aperçu réel du tableau de bord Qylot" fetchpriority="high" />
             </div>
+            <div class="hero-screen-tabs" role="tablist" aria-label="Aperçus de l’application">
+              <button class="hero-screen-tab active" type="button" role="tab" aria-selected="true" data-hero-screen="tableau-de-bord">Tableau de bord</button>
+              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-screen="ventes">Ventes</button>
+            </div>
             <div class="screen-caption"><span>Aperçu réel de l’interface</span><span>Données anonymisées</span></div>
           </div>
           <div class="floating-card"><span class="float-icon">↗</span><div><b>Marge identifiée</b><small>+2,4 points ce mois-ci</small></div></div>
@@ -77,101 +80,16 @@
       </div>
     </section>
 
-    <section class="impact section-paper" data-reveal>
-      <div class="container impact-grid">
-        <div class="impact-intro">
-          <p class="eyebrow dark">Ce que Qylot change</p>
-          <h2>Moins de ressaisie.<br /><em>Plus de décisions.</em></h2>
-          <p>Les informations remontent du terrain. Le bureau les voit au bon endroit. La direction décide avec des chiffres fiables.</p>
-        </div>
-        <div class="impact-stats">
-          <div class="impact-stat"><strong data-count="3">0</strong><span>outils remplacés</span><small>ventes, planning, photos</small></div>
-          <div class="impact-stat"><strong data-count="1">0</strong><span>source de vérité</span><small>du devis à la marge</small></div>
-          <div class="impact-stat"><strong data-count="100">0</strong><span>% terrain</span><small>accessible sur mobile</small></div>
-        </div>
-      </div>
-      <div class="container impact-strip">
-        <span>Une seule plateforme</span><i></i><span>Des données exploitables</span><i></i><span>Une équipe mieux alignée</span><i></i><span>Une marge enfin visible</span>
-      </div>
-    </section>
-
-    <section id="produit" class="section" data-reveal>
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Le constat</p>
-          <h2>Vos données sont là.<br />Votre marge, non.</h2>
-          <p>Les ventes sont dans un fichier, le planning sur un tableau, les photos dans un téléphone et les commissions dans un tableur. Qylot remet tout au même endroit.</p>
-        </div>
-        <div class="problem-grid">
-          <article class="problem-card reveal"><span>01</span><h3>Le terrain produit de la donnée</h3><p>Photos, comptes rendus, heures, achats : tout existe déjà, mais reste dispersé.</p></article>
-          <article class="problem-card reveal"><span>02</span><h3>Le bureau ressaisit tout</h3><p>Les mêmes informations sont copiées plusieurs fois, avec des oublis et des erreurs.</p></article>
-          <article class="problem-card reveal"><span>03</span><h3>La marge reste invisible</h3><p>Le chiffre d’affaires est connu. Ce que chaque chantier coûte réellement, beaucoup moins.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section screen-section" id="apercu" data-reveal>
-      <div class="container">
-        <div class="section-heading split">
-          <div><p class="eyebrow">L’interface</p><h2>Pas une promesse.<br /><em>Un produit qui tourne.</em></h2></div>
-          <p>Voici Qylot tel qu’il est utilisé au quotidien. Les écrans sont réels ; les données sont anonymisées.</p>
-        </div>
-        <div class="showcase">
-          <div class="showcase-tabs" role="tablist" aria-label="Aperçus de l’application">
-            <button class="showcase-tab active" type="button" role="tab" aria-selected="true" data-screen="tableau-de-bord" data-label="Tableau de bord">Tableau de bord</button>
-            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-screen="ventes" data-label="Ventes & commissions">Ventes & commissions</button>
-          </div>
-          <div class="showcase-window">
-            <div class="screen-chrome"><span class="chrome-dots"><i></i><i></i><i></i></span><span class="screen-url" id="showcase-url">app.qylot.fr / tableau de bord</span><span class="screen-live">● live</span></div>
-            <img id="showcase-image" src="assets/app/tableau-de-bord.jpg" alt="Aperçu du tableau de bord Qylot" loading="lazy" />
-          </div>
-          <div class="showcase-caption"><span id="showcase-label">Tableau de bord</span><span>Aperçu réel · données anonymisées</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="fonctionnalites" data-reveal>
-      <div class="container">
-        <div class="section-heading split">
-          <div><p class="eyebrow">La plateforme</p><h2>Tout le quotidien.<br />Un seul outil.</h2></div>
-          <p>De la première vente au dernier coup de peinture, Qylot suit le chantier sans multiplier les logiciels.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card feature-large accent-blue reveal">
-            <div class="feature-icon">↗</div>
-            <h3>Ventes & commissions</h3>
-            <p>Suivez le chiffre d’affaires, les règlements, les objectifs et les commissions par commercial. Les statuts qui comptent vraiment sont clairement identifiés.</p>
-            <div class="mini-ui"><span>CA signé</span><b>128 450 €</b><div class="progress"><i style="width:94%"></i></div><small>94 % de l’objectif</small></div>
-          </article>
-          <article class="feature-card accent-sand reveal"><div class="feature-icon">◫</div><h3>Planning & chantiers</h3><p>Une vue claire des interventions, des équipes et des jours supplémentaires.</p></article>
-          <article class="feature-card accent-green reveal"><div class="feature-icon">◉</div><h3>Photos terrain</h3><p>Avant, pendant, après. Les preuves restent attachées au chantier, pas dans un téléphone.</p></article>
-          <article class="feature-card accent-blue reveal"><div class="feature-icon">◌</div><h3>Équipes & terrain</h3><p>Techniciens, sous-traitants, heures sup et notes de chantier au même endroit.</p></article>
-          <article class="feature-card accent-amber reveal"><div class="feature-icon">▦</div><h3>Stock & achats</h3><p>Les besoins du chantier remontent automatiquement, sans ressaisie.</p></article>
-          <article class="feature-card accent-violet reveal"><div class="feature-icon">◎</div><h3>Prospection</h3><p>Suivez les prospects, les rendez-vous et les opportunités jusqu’à la signature.</p></article>
-          <article class="feature-card accent-sand reveal"><div class="feature-icon">▤</div><h3>Rapports & exports</h3><p>Des chiffres lisibles pour décider, exporter et partager avec votre comptable.</p></article>
-        </div>
-      </div>
-    </section>
-
     <section id="modules" class="section" data-reveal>
       <div class="container">
         <div class="section-heading split">
           <div><p class="eyebrow">Et ensuite</p><h2>Les modules qui font<br />gagner de l’argent.</h2></div>
           <p>Qylot évolue par modules concrets. Pas de gadgets : des fonctions qui touchent la marge, le temps ou le chiffre d’affaires.</p>
         </div>
-        <div class="journey reveal">
-          <div class="journey-step"><span>01</span><div><b>La vente entre</b><small>Devis, client et commercial sont liés.</small></div></div>
-          <div class="journey-line"></div>
-          <div class="journey-step"><span>02</span><div><b>Le terrain exécute</b><small>Planning, photos et heures remontent.</small></div></div>
-          <div class="journey-line"></div>
-          <div class="journey-step"><span>03</span><div><b>La marge se voit</b><small>Chaque chantier devient une décision.</small></div></div>
-        </div>
         <div class="module-grid">
           <article class="module-card module-lead soon reveal"><span class="badge">Priorité 1</span><h3>Qylot Marge</h3><p>Le coût réel d’un chantier : heures, matériaux, sous-traitance, déplacements. La marge devient enfin visible, chantier par chantier.</p><ul><li>Heures passées</li><li>Coût par technicien</li><li>Alerte marge faible</li></ul></article>
           <article class="module-card reveal"><span class="badge">Priorité 2</span><h3>Qylot Autopilot</h3><p>Devis, relances, factures, impayés et paiements. Le travail administratif répétitif est automatisé.</p><ul><li>Devis et signature</li><li>Relances automatiques</li><li>Lien de paiement</li></ul></article>
           <article class="module-card reveal"><span class="badge muted">À venir</span><h3>Portail client</h3><p>Un espace propre pour le client final : photos, étapes, documents et suivi du chantier.</p></article>
-          <article class="module-card reveal"><span class="badge muted">À venir</span><h3>Tournées</h3><p>Moins de trajets, plus de chantiers par jour, une charge mieux répartie entre les équipes.</p></article>
-          <article class="module-card reveal"><span class="badge muted">À venir</span><h3>Contrats d’entretien</h3><p>Transformer les interventions ponctuelles en revenus récurrents et prévisibles.</p></article>
         </div>
       </div>
     </section>
@@ -214,7 +132,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div><img src="assets/qylot-logo.png" alt="Qylot" class="footer-logo" /><p>Le pilotage des chantiers, des équipes et de la marge.</p></div>
-      <div><p class="footer-title">Produit</p><a href="#produit">Fonctionnalités</a><a href="#modules">Modules</a><a href="#tarifs">Tarifs</a></div>
+      <div><p class="footer-title">Produit</p><a href="#modules">Aperçu</a><a href="#modules">Modules</a><a href="#tarifs">Tarifs</a></div>
       <div><p class="footer-title">Contact</p><a href="mailto:contact@qylot.fr">contact@qylot.fr</a><a href="#faq">FAQ</a></div>
     </div>
     <div class="container footer-bottom"><span>© <span id="year">2026</span> Qylot. Tous droits réservés.</span><span>Conçu pour les entreprises du bâtiment.</span></div>
