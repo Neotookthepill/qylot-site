@@ -69,3 +69,31 @@ const onProgress = () => {
 onProgress();
 window.addEventListener('scroll', onProgress, { passive: true });
 window.addEventListener('resize', onProgress);
+
+const showcase = document.querySelector('.showcase');
+const showcaseImage = document.getElementById('showcase-image');
+const showcaseUrl = document.getElementById('showcase-url');
+const showcaseLabel = document.getElementById('showcase-label');
+const screenMap = {
+  'tableau-de-bord': { url: 'app.qylot.fr / tableau de bord', label: 'Tableau de bord' },
+  'ventes': { url: 'app.qylot.fr / ventes', label: 'Ventes & commissions' },
+};
+document.querySelectorAll('.showcase-tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const key = tab.dataset.screen;
+    if (!key || !screenMap[key] || !showcaseImage) return;
+    document.querySelectorAll('.showcase-tab').forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    showcase.classList.add('switching');
+    window.setTimeout(() => {
+      showcaseImage.src = `assets/app/${key}.jpg`;
+      showcaseImage.alt = `Aperçu ${screenMap[key].label} Qylot`;
+      showcaseUrl.textContent = screenMap[key].url;
+      showcaseLabel.textContent = screenMap[key].label;
+      showcase.classList.remove('switching');
+    }, 160);
+  });
+});

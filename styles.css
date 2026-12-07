@@ -307,3 +307,83 @@ h1 span{background:linear-gradient(100deg,#a7c1ff 5%,#6f9bff 45%,#8fe3c0 105%);-
 }
 
 .scroll-progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--green));z-index:100;transition:width .1s linear}
+
+/* Vrais écrans + typographie */
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;letter-spacing:-.005em}
+h1,h2,h3,.brand span,.price,.impact-stat strong{font-family:Manrope,Inter,system-ui,sans-serif}
+h1{font-size:clamp(43px,5.25vw,68px);text-wrap:balance;line-height:1.02}
+h2{font-size:clamp(33px,3.8vw,48px);text-wrap:balance}
+h3{font-size:21px;line-height:1.25}
+p{max-width:68ch}
+.lead{font-size:17px;line-height:1.7;color:#b4c3d5}
+.section-heading>p,.section-heading.split>p{font-size:15px;line-height:1.7;color:#a9bacd}
+.overline,.eyebrow{font-size:10.5px}
+.hero-screen{position:relative;border:1px solid rgba(154,177,210,.3);border-radius:16px;overflow:hidden;background:#0b1727;box-shadow:0 32px 80px rgba(0,0,0,.52),inset 0 1px rgba(255,255,255,.06);animation:floatMock 8s ease-in-out infinite}
+.screen-chrome{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-bottom:1px solid rgba(154,177,210,.16);background:rgba(255,255,255,.045)}
+.chrome-dots{display:flex;gap:4px}
+.chrome-dots i{width:6px;height:6px;border-radius:50%;background:#68809c}
+.chrome-dots i:first-child{background:#f18c74}.chrome-dots i:nth-child(2){background:#e9bd6e}.chrome-dots i:nth-child(3){background:#5fd49d}
+.screen-url{font:500 9px/1 Inter,sans-serif;color:#aabdd3;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.screen-live{font:700 8px/1 Inter,sans-serif;color:#77e5b5;letter-spacing:.05em;white-space:nowrap}
+.hero-screen-media{background:#081320;overflow:hidden}
+.hero-screen-media img{display:block;width:100%;height:auto;object-fit:cover;object-position:top left;transform-origin:center;transition:transform .6s ease}
+.hero-screen:hover .hero-screen-media img{transform:scale(1.018)}
+.screen-caption{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-top:1px solid rgba(154,177,210,.12);color:#7f95ad;font-size:8.5px;letter-spacing:.02em;background:#0a1523}
+.screen-caption span:last-child{color:#607893}
+.hero-visual .floating-card{bottom:-18px;right:-12px}
+.showcase{border:1px solid var(--line-strong);border-radius:20px;background:linear-gradient(150deg,rgba(20,42,67,.7),rgba(8,18,31,.8));padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.showcase-tabs{display:flex;gap:5px;padding:2px 2px 12px}
+.showcase-tab{border:1px solid transparent;background:transparent;color:#8199b3;border-radius:8px;padding:8px 12px;font:600 11px Inter,sans-serif;cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.showcase-tab:hover{color:#eaf2fd}
+.showcase-tab.active{color:#f4f8ff;background:rgba(111,155,255,.13);border-color:rgba(111,155,255,.28)}
+.showcase-window{position:relative;overflow:hidden;border:1px solid rgba(154,177,210,.18);border-radius:12px;background:#081320;min-height:400px}
+.showcase-window>img{display:block;width:100%;height:auto;max-height:660px;object-fit:cover;object-position:top left;transition:opacity .25s ease,transform .5s ease}
+.showcase-window.switching>img{opacity:0;transform:scale(.995)}
+.showcase-caption{display:flex;justify-content:space-between;gap:12px;padding:12px 5px 2px;color:#7890aa;font-size:10px}
+.showcase-caption span:first-child{color:#d5e3f5;font-weight:600}
+.screen-section{background:radial-gradient(circle at 10% 0%,rgba(84,214,155,.06),transparent 35%),var(--bg)}
+.screen-section h2 em{font-style:normal;color:var(--green)}
+.section-heading h2 em{font-style:normal;color:#9cc0ff}
+.impact-intro h2 em{color:#a55b2f}
+.journey-step b{font-size:13px}.journey-step small{font-size:11px;color:#8298b2}
+.feature-card p,.module-card p{font-size:13.5px;line-height:1.65;color:#aabccc}
+.problem-card p{font-size:14px;line-height:1.65;color:#9fb2c7}
+.plan-desc,.price-card li{font-size:13px;line-height:1.55;color:#aebfd0}
+.module-card li{font-size:12px;color:#a8bbcf}
+.faq-list summary{font-size:15px}.faq-list p{font-size:13.5px;line-height:1.7;color:#a8bbcf}
+.micro-proof{font-size:11.5px;color:#8298b0}
+.hero-note{color:#8da3bb}
+.impact-stat span{font-size:11.5px}.impact-stat small{font-size:10.5px}
+.impact-strip{font-size:10px}
+.brand span{font-size:22px}
+.main-nav{font-size:13.5px}
+.button{font-size:13px}
+@media (max-width:980px){.hero-screen{max-width:760px;margin:0 auto}.showcase-window>img{max-height:520px}}
+@media (max-width:720px){
+  h1{font-size:clamp(39px,10.8vw,54px)}
+  h2{font-size:31px}
+  .lead{font-size:15.5px;line-height:1.65}
+  .section-heading>p,.section-heading.split>p{font-size:14.5px}
+  .hero-screen{border-radius:12px}
+  .screen-chrome{height:30px;padding:0 9px}.screen-url{font-size:8px}
+  .screen-caption{font-size:7.5px;padding:7px 9px}
+  .showcase{padding:7px;border-radius:14px}
+  .showcase-tabs{padding-bottom:7px;overflow-x:auto}.showcase-tab{white-space:nowrap;padding:7px 9px;font-size:10px}
+  .showcase-window{min-height:220px}.showcase-window>img{max-height:none}
+  .showcase-caption{font-size:8.5px;padding:8px 2px 1px}
+  .feature-card p,.module-card p,.problem-card p{font-size:13px}
+  .hero-copy::before{font-size:190px;left:-50px;top:-40px}
+}
+
+/* Finitions de lecture et d’entrée */
+section[id], [id]{scroll-margin-top:92px}
+.hero-copy>*{animation:riseIn .75s cubic-bezier(.2,.8,.2,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.06s}.hero-copy>*:nth-child(3){animation-delay:.12s}.hero-copy>*:nth-child(4){animation-delay:.18s}.hero-copy>*:nth-child(5){animation-delay:.24s}.hero-copy>*:nth-child(6){animation-delay:.3s}
+.hero-screen{animation:floatMock 8s ease-in-out infinite,riseIn .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.showcase-window{box-shadow:0 24px 65px rgba(0,0,0,.3)}
+.section + .section{border-top:1px solid rgba(154,177,210,.08)}
+@media (max-width:720px){
+  section[id],[id]{scroll-margin-top:74px}
+  .impact-strip{font-size:9px}
+}
