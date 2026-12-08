@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qylot | Pilotez vos chantiers, gardez le contrôle</title>
+  <title>Qylot | Tout votre chantier, un seul écran</title>
   <meta name="description" content="Qylot centralise vos ventes, votre planning, vos chantiers, vos photos et vos commissions. La plateforme de pilotage pensée pour les entreprises du bâtiment." />
   <meta name="theme-color" content="#07111f" />
-  <meta property="og:title" content="Qylot | Pilotez vos chantiers, gardez le contrôle" />
+  <meta property="og:title" content="Qylot | Tout votre chantier, un seul écran" />
   <meta property="og:description" content="Ventes, planning, chantiers, photos, équipes et commissions dans un seul outil." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/qylot-mark.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261207y" />
+  <link rel="stylesheet" href="styles.css?v=20261207z" />
   <style>.hero::after{display:none!important}</style>
 </head>
 <body>
@@ -26,7 +26,7 @@
         <a href="#tarifs">Tarifs</a>
         <a href="#faq">FAQ</a>
         <a class="nav-login" href="https://kylot-preview.onrender.com/login">Se connecter <span aria-hidden="true">↗</span></a>
-        <a class="nav-cta" href="mailto:contact@qylot.fr?subject=Demande%20de%20d%C3%A9mo%20Qylot">Demander une démo</a>
+        <a class="nav-cta" href="#demo" data-demo-open>Demander une démo</a>
       </nav>
       <button class="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
     </div>
@@ -38,10 +38,10 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span class="dot"></span> Le logiciel de pilotage du bâtiment</p>
-          <h1>Pilotez vos chantiers.<br /><span>Gardez le contrôle.</span></h1>
+          <h1>Tout votre chantier.<br /><span>Un seul écran.</span></h1>
           <p class="lead">Qylot réunit vos ventes, votre planning, vos équipes, vos photos et vos commissions. Pour que le soir, vous sachiez enfin où vous en êtes.</p>
           <div class="hero-actions">
-            <a class="button primary" href="mailto:contact@qylot.fr?subject=Demande%20de%20d%C3%A9mo%20Qylot">Voir Qylot en action <span aria-hidden="true">→</span></a>
+            <a class="button primary" href="#demo" data-demo-open>Voir Qylot en action <span aria-hidden="true">→</span></a>
             <a class="button ghost" href="#fonctionnalites">Voir les fonctions</a>
           </div>
           <p class="micro-proof">Sans engagement · Démonstration personnalisée · Données hébergées en Europe</p>
@@ -125,9 +125,9 @@
       <div class="container">
         <div class="section-heading centered"><p class="eyebrow">Tarifs</p><h2>Un prix clair.<br /><em>Pas de surprise.</em></h2><p>Choisissez votre équipe. Le stockage est inclus. Les options sont à la carte.</p></div>
         <div class="pricing-grid">
-          <article class="price-card reveal"><p class="plan">Essentiel</p><p class="price">59,99 €<small> HT / mois</small></p><p class="plan-desc">Pour démarrer et structurer l’activité.</p><ul><li>1 à 3 utilisateurs</li><li>Ventes et clients</li><li>Planning et chantiers</li><li>Photos et équipes</li><li>10 Go de stockage photo</li></ul><a class="button outline" href="mailto:contact@qylot.fr?subject=Qylot%20Essentiel">Demander une démo</a></article>
-          <article class="price-card featured reveal"><span class="popular">Recommandé</span><p class="plan">Équipe</p><p class="price">99,99 €<small> HT / mois</small></p><p class="plan-desc">Pour les équipes qui grandissent.</p><ul><li>4 à 8 utilisateurs</li><li>Tout Essentiel</li><li>Commissions et objectifs</li><li>Stock et prospection</li><li>30 Go de stockage photo</li></ul><a class="button primary" href="mailto:contact@qylot.fr?subject=Qylot%20%C3%89quipe">Demander une démo</a></article>
-          <article class="price-card reveal"><p class="plan">Entreprise</p><p class="price">139,99 €<small> HT / mois</small></p><p class="plan-desc">Pour piloter plusieurs équipes.</p><ul><li>9 à 15 utilisateurs</li><li>Tout Équipe</li><li>Rôles et permissions</li><li>Accompagnement dédié</li><li>100 Go de stockage photo</li></ul><a class="button outline" href="mailto:contact@qylot.fr?subject=Qylot%20Entreprise">Demander une démo</a></article>
+          <article class="price-card reveal"><p class="plan">Essentiel</p><p class="price">59,99 €<small> HT / mois</small></p><p class="plan-desc">Pour démarrer et structurer l’activité.</p><ul><li>1 à 3 utilisateurs</li><li>Ventes et clients</li><li>Planning et chantiers</li><li>Photos et équipes</li><li>10 Go de stockage photo</li></ul><a class="button outline" href="#demo" data-demo-open data-plan="Essentiel">Demander une démo</a></article>
+          <article class="price-card featured reveal"><span class="popular">Recommandé</span><p class="plan">Équipe</p><p class="price">99,99 €<small> HT / mois</small></p><p class="plan-desc">Pour les équipes qui grandissent.</p><ul><li>4 à 8 utilisateurs</li><li>Tout Essentiel</li><li>Commissions et objectifs</li><li>Stock et prospection</li><li>30 Go de stockage photo</li></ul><a class="button primary" href="#demo" data-demo-open data-plan="Équipe">Demander une démo</a></article>
+          <article class="price-card reveal"><p class="plan">Entreprise</p><p class="price">139,99 €<small> HT / mois</small></p><p class="plan-desc">Pour piloter plusieurs équipes.</p><ul><li>9 à 15 utilisateurs</li><li>Tout Équipe</li><li>Rôles et permissions</li><li>Accompagnement dédié</li><li>100 Go de stockage photo</li></ul><a class="button outline" href="#demo" data-demo-open data-plan="Entreprise">Demander une démo</a></article>
         </div>
         <div class="pricing-options">
           <div><b>Stockage supplémentaire</b><span>+25 Go : 9 € HT/mois</span><span>+100 Go : 29 € HT/mois</span></div>
@@ -143,7 +143,7 @@
         <p class="eyebrow">Passer à l’action</p>
         <h2>Et si vous saviez enfin<br />où vous gagnez de l’argent ?</h2>
         <p>Une démo de 30 minutes suffit pour voir Qylot avec vos propres cas d’usage.</p>
-        <a class="button primary" href="mailto:contact@qylot.fr?subject=Demande%20de%20d%C3%A9mo%20Qylot">Réserver ma démo <span aria-hidden="true">→</span></a>
+        <a class="button primary" href="#demo" data-demo-open>Réserver ma démo <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -155,7 +155,7 @@
           <details><summary>Mes données sont-elles isolées ?</summary><p>Oui. Chaque entreprise dispose de son propre espace. Les accès sont contrôlés par rôle et par périmètre.</p></details>
           <details><summary>Est-ce que ça fonctionne sur téléphone ?</summary><p>Oui. Les techniciens peuvent consulter leurs chantiers et ajouter des photos depuis le terrain.</p></details>
           <details><summary>Puis-je commencer avec 3 utilisateurs ?</summary><p>Oui. L’offre Essentiel est prévue pour 1 à 3 utilisateurs, puis évolue avec l’équipe.</p></details>
-          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -169,6 +169,56 @@
     <div class="container footer-bottom"><span>© <span id="year">2026</span> Qylot. Tous droits réservés.</span><span>Conçu pour les entreprises du bâtiment.</span></div>
   </footer>
 
-  <script src="script.js?v=20261207y"></script>
+  <div class="demo-modal" id="demo" aria-hidden="true">
+    <div class="demo-backdrop" data-demo-close></div>
+    <div class="demo-dialog" role="dialog" aria-modal="true" aria-labelledby="demo-title">
+      <button class="demo-close" type="button" data-demo-close aria-label="Fermer">×</button>
+      <p class="eyebrow">Démo Qylot</p>
+      <h2 id="demo-title">Voir Qylot<br />sur vos chantiers.</h2>
+      <p class="demo-intro">30 minutes, vos cas d’usage, vos chiffres. Pas de présentation générique.</p>
+      <form id="demo-form">
+        <div class="form-row">
+          <label>Nom et prénom<input name="name" required autocomplete="name" /></label>
+          <label>Entreprise<input name="company" required autocomplete="organization" /></label>
+        </div>
+        <div class="form-row">
+          <label>Email professionnel<input name="email" type="email" required autocomplete="email" /></label>
+          <label>Téléphone<input name="phone" type="tel" autocomplete="tel" /></label>
+        </div>
+        <div class="form-row">
+          <label>Taille de l’équipe
+            <select name="team" required>
+              <option value="">Choisir</option>
+              <option>1 à 3 personnes</option>
+              <option>4 à 8 personnes</option>
+              <option>9 à 15 personnes</option>
+              <option>Plus de 15 personnes</option>
+            </select>
+          </label>
+          <label>Métier
+            <select name="trade">
+              <option value="">Choisir</option>
+              <option>Électricité</option>
+              <option>Plomberie / chauffage</option>
+              <option>Rénovation / tous corps d’état</option>
+              <option>Toiture</option>
+              <option>Menuiserie</option>
+              <option>Autre</option>
+            </select>
+          </label>
+        </div>
+        <label class="form-full">Ce que vous voulez régler en priorité<textarea name="message" rows="3" placeholder="Planning, commissions, photos, ressaisie…"></textarea></label>
+        <input type="hidden" name="plan" id="demo-plan" value="" />
+        <button class="button primary form-submit" type="submit">Demander ma démo <span aria-hidden="true">→</span></button>
+        <p class="form-note">En envoyant ce formulaire, votre messagerie s’ouvre avec le message prérempli. Aucune donnée n’est stockée sur le site.</p>
+      </form>
+      <div class="demo-success" id="demo-success" hidden>
+        <p><strong>Votre messagerie s’est ouverte.</strong></p>
+        <p>Si elle ne s’ouvre pas, écrivez directement à <a href="mailto:contact@qylot.fr">contact@qylot.fr</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261207z"></script>
 </body>
 </html>

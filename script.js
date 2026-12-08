@@ -144,3 +144,47 @@ heroTabs.forEach((tab) => tab.addEventListener('click', () => {
   heroImage.style.opacity = '0';
   setTimeout(() => { heroImage.src = data.src; heroImage.alt = data.alt; heroImage.style.opacity = '1'; }, 140);
 }));
+
+// Formulaire de démo
+const demoModal = document.getElementById('demo');
+const demoForm = document.getElementById('demo-form');
+const demoSuccess = document.getElementById('demo-success');
+const demoPlan = document.getElementById('demo-plan');
+const openDemo = (plan = '') => {
+  if (!demoModal) return;
+  demoModal.classList.add('open');
+  demoModal.setAttribute('aria-hidden','false');
+  if (demoPlan) demoPlan.value = plan;
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => demoForm?.querySelector('input')?.focus(), 80);
+};
+const closeDemo = () => {
+  demoModal?.classList.remove('open');
+  demoModal?.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+};
+document.querySelectorAll('[data-demo-open]').forEach((el) => el.addEventListener('click', (e) => {
+  e.preventDefault();
+  openDemo(el.dataset.plan || '');
+}));
+document.querySelectorAll('[data-demo-close]').forEach((el) => el.addEventListener('click', closeDemo));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDemo(); });
+demoForm?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = new FormData(demoForm);
+  const subject = `Démo Qylot · ${data.get('company') || 'entreprise'}`;
+  const body = [
+    `Nom : ${data.get('name') || ''}`,
+    `Entreprise : ${data.get('company') || ''}`,
+    `Email : ${data.get('email') || ''}`,
+    `Téléphone : ${data.get('phone') || ''}`,
+    `Équipe : ${data.get('team') || ''}`,
+    `Métier : ${data.get('trade') || ''}`,
+    `Formule : ${data.get('plan') || 'à définir'}`,
+    '',
+    `Priorité : ${data.get('message') || ''}`,
+  ].join('\n');
+  location.href = `mailto:contact@qylot.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  demoForm.hidden = true;
+  if (demoSuccess) demoSuccess.hidden = false;
+});
