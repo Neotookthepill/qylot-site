@@ -132,9 +132,9 @@ seeMore?.addEventListener('click', () => {
 const heroImage = document.getElementById('hero-screen-image');
 const heroTabs = Array.from(document.querySelectorAll('[data-hero-image]'));
 const heroSources = {
-  dashboard: { src: 'assets/app/dashboard-hero.jpg', alt: 'Tableau de bord Qylot en thème clair' },
-  ventes: { src: 'assets/app/ventes-hero.jpg', alt: 'Page Ventes Qylot en thème clair' },
-  commissions: { src: 'assets/app/commissions-hero.jpg', alt: 'Page Commissions Qylot en thème clair' },
+  dashboard: { src: 'assets/app/dashboard-full.jpg', alt: 'Tableau de bord Qylot en thème clair' },
+  ventes: { src: 'assets/app/ventes-full.jpg', alt: 'Page Ventes Qylot en thème clair' },
+  commissions: { src: 'assets/app/commissions-full.jpg', alt: 'Page Commissions Qylot en thème clair' },
 };
 heroTabs.forEach((tab) => tab.addEventListener('click', () => {
   const data = heroSources[tab.dataset.heroImage];
@@ -188,3 +188,24 @@ demoForm?.addEventListener('submit', (e) => {
   demoForm.hidden = true;
   if (demoSuccess) demoSuccess.hidden = false;
 });
+
+
+// Agrandissement de la capture.
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightbox-image');
+document.querySelector('[data-lightbox]')?.addEventListener('click', () => {
+  if (!lightbox || !lightboxImage || !heroImage) return;
+  lightboxImage.src = heroImage.currentSrc || heroImage.src;
+  lightboxImage.alt = heroImage.alt;
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+});
+const closeLightbox = () => {
+  lightbox?.classList.remove('open');
+  lightbox?.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+};
+document.querySelector('[data-lightbox-close]')?.addEventListener('click', closeLightbox);
+lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });

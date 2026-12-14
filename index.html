@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261208e" />
+  <link rel="stylesheet" href="styles.css?v=20261208f" />
   <style>.hero::after{display:none!important}</style>
 </head>
 <body>
@@ -49,13 +49,6 @@
         </div>
 
         <div class="hero-visual" aria-label="Aperçu du tableau de bord Qylot">
-          <aside class="module-rail" aria-label="Modules Qylot">
-            <p class="rail-brand">Qylot</p>
-            <div class="rail-group"><span>Pilotage</span><b class="active"><i></i>Tableau de bord</b><b>Ventes</b><b>Planning</b></div>
-            <div class="rail-group"><span>Terrain</span><b>Chantiers</b><b>Photos</b></div>
-            <div class="rail-group"><span>Équipe</span><b>Équipes</b><b>Commissions</b></div>
-            <div class="rail-group"><span>Gestion</span><b>Clients</b><b>Stock</b></div>
-          </aside>
           <div class="hero-screen">
             <div class="screen-chrome">
               <span class="chrome-dots"><i></i><i></i><i></i></span>
@@ -63,14 +56,14 @@
               <span class="screen-live">● live</span>
             </div>
             <div class="hero-screen-media">
-              <img id="hero-screen-image" src="assets/app/dashboard-hero.jpg" alt="Tableau de bord Qylot en thème clair" fetchpriority="high" />
+              <img id="hero-screen-image" src="assets/app/dashboard-full.jpg" alt="Tableau de bord Qylot en thème clair" fetchpriority="high" />
             </div>
             <div class="hero-screen-tabs" role="tablist" aria-label="Aperçus de l’application">
               <button class="hero-screen-tab active" type="button" role="tab" aria-selected="true" data-hero-image="dashboard">Tableau de bord</button>
               <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-image="ventes">Ventes</button>
               <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-image="commissions">Commissions</button>
             </div>
-            <div class="screen-caption"><span>Aperçu réel de l’interface</span><span>Données anonymisées</span></div>
+            <div class="screen-caption"><span>Aperçu réel de l’interface</span><span>Données anonymisées</span><button class="screen-expand" type="button" data-lightbox>Voir en grand ↗</button></div>
           </div>
         </div>
       </div>
@@ -176,6 +169,11 @@
     <div class="container footer-bottom"><span>© <span id="year">2026</span> Qylot. Tous droits réservés.</span><span>Conçu pour les entreprises du bâtiment.</span></div>
   </footer>
 
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label="Fermer">×</button>
+    <img src="assets/app/dashboard-full.jpg" alt="Aperçu agrandi de l’interface Qylot" id="lightbox-image" />
+  </div>
+
   <div class="demo-modal" id="demo" aria-hidden="true">
     <div class="demo-backdrop" data-demo-close></div>
     <div class="demo-dialog" role="dialog" aria-modal="true" aria-labelledby="demo-title">
@@ -226,6 +224,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261208e"></script>
+  <script src="script.js?v=20261208f"></script>
 </body>
 </html>

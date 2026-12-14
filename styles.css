@@ -706,3 +706,17 @@ h1 span{background-size:180% 100%;animation:gradientShift 7s ease-in-out infinit
 .hero-visual{gap:8px}
 @media(max-width:1100px){.hero-grid{grid-template-columns:1fr}.hero-visual{max-width:760px;margin-inline:auto}}
 .hero-grid{grid-template-columns:.82fr 1.18fr}
+/* Capture complete avec la vraie sidebar */
+.hero-visual{display:block}
+.hero-screen{flex:none}
+.hero-visual .hero-screen-media{height:auto;max-height:none}
+.hero-visual .hero-screen-media img{width:100%;height:auto;max-height:none;object-fit:contain;background:#fff}
+.screen-caption{display:flex;align-items:center;gap:10px}
+.screen-caption span:last-of-type{margin-left:auto}
+.screen-expand{border:0;background:transparent;color:#4f73aa;font:600 9px Inter,sans-serif;cursor:pointer;padding:0;white-space:nowrap}
+.screen-expand:hover{text-decoration:underline}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(3,9,17,.9);display:grid;place-items:center;padding:28px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 30px 100px rgba(0,0,0,.6);background:#fff}
+.lightbox-close{position:absolute;top:14px;right:18px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;border-radius:7px;padding:4px 10px;font-size:22px;cursor:pointer}
+@media(max-width:720px){.screen-caption span:last-of-type{display:none}.screen-expand{margin-left:auto}}
