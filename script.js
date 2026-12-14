@@ -132,9 +132,9 @@ seeMore?.addEventListener('click', () => {
 const heroImage = document.getElementById('hero-screen-image');
 const heroTabs = Array.from(document.querySelectorAll('[data-hero-image]'));
 const heroSources = {
-  dashboard: { src: 'assets/app/dashboard-white-2026.jpg', alt: 'Tableau de bord Qylot en thème clair' },
-  ventes: { src: 'assets/app/sales-white-2026.jpg', alt: 'Page Ventes Qylot en thème clair' },
-  chantiers: { src: 'assets/app/dashboard-white-2026.jpg', alt: 'Activité chantiers dans Qylot' },
+  dashboard: { src: 'assets/app/dashboard-hero.jpg', alt: 'Tableau de bord Qylot en thème clair' },
+  ventes: { src: 'assets/app/sales-hero.jpg', alt: 'Page Ventes Qylot en thème clair' },
+  chantiers: { src: 'assets/app/chantiers-hero.jpg', alt: 'Activité chantiers dans Qylot' },
 };
 heroTabs.forEach((tab) => tab.addEventListener('click', () => {
   const data = heroSources[tab.dataset.heroImage];

@@ -679,3 +679,7 @@ h1 span{background-size:180% 100%;animation:gradientShift 7s ease-in-out infinit
 .demo-success{border:1px solid rgba(84,214,155,.3);background:rgba(84,214,155,.07);border-radius:9px;padding:14px;color:#c9d9e9;font-size:12px;line-height:1.6}
 .demo-success p{margin:0 0 5px}.demo-success p:last-child{margin:0}
 @media(max-width:560px){.demo-dialog{padding:22px 17px}.demo-dialog h2{font-size:27px}.form-row{grid-template-columns:1fr}}
+/* Captures recadrées sur les zones utiles */
+.hero-screen-media img{width:100%!important;max-width:100%!important;margin-left:0!important;height:100%;object-fit:cover;object-position:left top}
+.hero-screen-media::before{display:none!important}
+.hero-screen-media{background:#fff}
