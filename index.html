@@ -9,18 +9,46 @@
   <meta property="og:title" content="Qylot | Tout votre chantier, un seul écran" />
   <meta property="og:description" content="Ventes, planning, chantiers, photos, équipes et commissions dans un seul outil." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://neotookthepill.github.io/qylot-site/" />
+  <meta property="og:image" content="https://neotookthepill.github.io/qylot-site/assets/og-qylot.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Qylot | Tout votre chantier, un seul écran" />
+  <meta name="twitter:description" content="Ventes, planning, chantiers, photos, équipes et commissions dans un seul outil." />
+  <meta name="twitter:image" content="https://neotookthepill.github.io/qylot-site/assets/og-qylot.jpg" />
+  <link rel="canonical" href="https://neotookthepill.github.io/qylot-site/" />
   <link rel="icon" href="assets/qylot-mark.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261208g" />
+  <link rel="stylesheet" href="styles.css?v=20261208i" />
   <style>.hero::after{display:none!important}</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Qylot",
+  "url": "https://neotookthepill.github.io/qylot-site/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "Logiciel de pilotage pour les entreprises du bâtiment : ventes, planning, chantiers, photos, équipes et commissions.",
+  "inLanguage": "fr-FR",
+  "offers": [
+    {"@type":"Offer","name":"Essentiel","price":"59.99","priceCurrency":"EUR"},
+    {"@type":"Offer","name":"Équipe","price":"99.99","priceCurrency":"EUR"},
+    {"@type":"Offer","name":"Entreprise","price":"139.99","priceCurrency":"EUR"}
+  ],
+  "featureList": ["Ventes et commissions","Planning et chantiers","Clients et prospection","Photos et preuves","Équipes et terrain","Stock et rapports"]
+}
+  </script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#contenu" aria-label="Qylot, accueil"><img src="assets/qylot-logo.png" alt="" /><span>Qylot</span></a>
+      <a class="brand" href="#contenu" aria-label="Qylot, accueil"><img src="assets/qylot-logo-128.png" alt="" width="32" height="28" /><span>Qylot</span></a>
       <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
         <a href="#fonctionnalites">Fonctionnalités</a>
         <a href="#tarifs">Tarifs</a>
@@ -41,8 +69,8 @@
           <h1>Tout votre chantier.<br /><span>Un seul écran.</span></h1>
           <p class="lead">Qylot réunit vos ventes, votre planning, vos équipes, vos photos et vos commissions. Pour que le soir, vous sachiez enfin où vous en êtes.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#demo" data-demo-open>Voir Qylot en action <span aria-hidden="true">→</span></a>
-            <a class="button ghost" href="#fonctionnalites">Voir les fonctions</a>
+            <a class="button primary" href="#demo" data-demo-open>Demander une démo <span aria-hidden="true">→</span></a>
+            <a class="button ghost" href="#demo-video">Voir la démo</a>
           </div>
           <p class="micro-proof">Sans engagement · Démonstration personnalisée · Données hébergées en Europe</p>
           <div class="hero-note"><span class="hero-note-line"></span><span>Conçu avec des entreprises du bâtiment</span></div>
@@ -55,13 +83,13 @@
               <span class="screen-url">app.qylot.fr / tableau de bord</span>
               <span class="screen-live">● live</span>
             </div>
-            <div class="hero-screen-media">
-              <img id="hero-screen-image" src="assets/app/dashboard-full.jpg" alt="Tableau de bord Qylot en thème clair" fetchpriority="high" />
+            <div class="hero-screen-media" id="hero-panel" role="tabpanel" aria-live="polite">
+              <img id="hero-screen-image" src="assets/app/dashboard-1200.webp" srcset="assets/app/dashboard-640.webp 640w, assets/app/dashboard-1200.webp 1200w, assets/app/dashboard-2000.webp 2000w" sizes="(max-width: 720px) 340px, (max-width: 1100px) 700px, 700px" width="2360" height="1600" alt="Tableau de bord Qylot en thème clair" fetchpriority="high" decoding="async" data-full="assets/app/dashboard-2000.webp" />
             </div>
             <div class="hero-screen-tabs" role="tablist" aria-label="Aperçus de l’application">
-              <button class="hero-screen-tab active" type="button" role="tab" aria-selected="true" data-hero-image="dashboard">Tableau de bord</button>
-              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-image="ventes">Ventes</button>
-              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" data-hero-image="commissions">Commissions</button>
+              <button class="hero-screen-tab active" type="button" role="tab" aria-selected="true" aria-controls="hero-panel" data-hero-image="dashboard">Tableau de bord</button>
+              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" aria-controls="hero-panel" data-hero-image="ventes">Ventes</button>
+              <button class="hero-screen-tab" type="button" role="tab" aria-selected="false" aria-controls="hero-panel" data-hero-image="commissions">Commissions</button>
             </div>
             <div class="screen-caption"><span>Aperçu réel de l’interface</span><span>Données anonymisées</span><button class="screen-expand" type="button" data-lightbox>Voir en grand ↗</button></div>
           </div>
@@ -100,6 +128,18 @@
       </div>
     </section>
 
+    <section class="section demo-video" id="demo-video" data-reveal>
+      <div class="container">
+        <div class="section-heading split">
+          <div><p class="eyebrow">Démo</p><h2>Qylot en<br /><em>18 secondes.</em></h2></div>
+          <p>Un aperçu réel de l’interface, avec la sidebar, le tableau de bord, les ventes et les commissions.</p>
+        </div>
+        <video class="product-video" controls muted loop playsinline preload="metadata" poster="assets/app/dashboard-1200.webp" aria-label="Démonstration de l’interface Qylot">
+          <source src="assets/app/qylot-demo.webm" type="video/webm" />
+        </video>
+      </div>
+    </section>
+
     <section id="fonctionnalites" class="section section-alt" data-reveal>
       <div class="container">
         <div class="section-heading split">
@@ -134,7 +174,7 @@
           <div><b>Utilisateur supplémentaire</b><span>15 € HT/mois</span><span>Au-delà des utilisateurs inclus</span></div>
           <div><b>Mise en service</b><span>Import et accompagnement sur devis</span><span>Annuel : -15 %</span></div>
         </div>
-        <p class="pricing-note">Stockage inclus, sans unlimited. Les volumes supplémentaires sont facturés au pack.</p>
+        <p class="pricing-note">Stockage inclus dans chaque formule, avec un volume plafonné. Les volumes supplémentaires sont facturés au pack.</p>
       </div>
     </section>
 
@@ -155,6 +195,10 @@
           <details><summary>Mes données sont-elles isolées ?</summary><p>Oui. Chaque entreprise dispose de son propre espace. Les accès sont contrôlés par rôle et par périmètre.</p></details>
           <details><summary>Est-ce que ça fonctionne sur téléphone ?</summary><p>Oui. Les techniciens peuvent consulter leurs chantiers et ajouter des photos depuis le terrain.</p></details>
           <details><summary>Puis-je commencer avec 3 utilisateurs ?</summary><p>Oui. L’offre Essentiel est prévue pour 1 à 3 utilisateurs, puis évolue avec l’équipe.</p></details>
+          <details><summary>Combien coûte Qylot ?</summary><p>Essentiel à 59,99 € HT par mois pour 1 à 3 utilisateurs, Équipe à 99,99 € HT pour 4 à 8 utilisateurs et Entreprise à 139,99 € HT pour 9 à 15 utilisateurs. Le stockage photo est inclus.</p></details>
+          <details><summary>Y a-t-il un engagement ?</summary><p>Les offres sont mensuelles. Une formule annuelle avec 15 % de réduction est disponible sur demande.</p></details>
+          <details><summary>Peut-on reprendre nos données ?</summary><p>Oui. L’import des clients, ventes et chantiers est étudié pendant la mise en route. Les modalités sont précisées lors de la démo.</p></details>
+          <details><summary>Où sont hébergées les données ?</summary><p>Les données sont hébergées dans l’Union européenne. Les accès sont limités par rôle et par entreprise.</p></details>
         </div>
       </div>
     </section>
@@ -162,16 +206,17 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div><img src="assets/qylot-logo.png" alt="Qylot" class="footer-logo" /><p>Le pilotage des chantiers, des équipes et de l’activité.</p></div>
-      <div><p class="footer-title">Produit</p><a href="#fonctionnalites">Fonctionnalités</a><a href="#tarifs">Tarifs</a></div>
+      <div><img src="assets/qylot-logo-128.png" alt="Qylot" class="footer-logo" width="40" height="34" /><p>Le pilotage des chantiers, des équipes et de l’activité.</p></div>
+      <div><p class="footer-title">Produit</p><a href="#fonctionnalites">Fonctionnalités</a><a href="#tarifs">Tarifs</a><a href="electriciens.html">Électriciens</a><a href="plombiers.html">Plombiers</a><a href="renovation.html">Rénovation</a></div>
       <div><p class="footer-title">Contact</p><a href="mailto:contact@qylot.fr">contact@qylot.fr</a><a href="https://kylot-preview.onrender.com/login">Se connecter</a><a href="#faq">FAQ</a></div>
+      <div><p class="footer-title">Informations</p><a href="mentions-legales.html">Mentions légales</a><a href="politique-confidentialite.html">Confidentialité</a></div>
     </div>
     <div class="container footer-bottom"><span>© <span id="year">2026</span> Qylot. Tous droits réservés.</span><span>Conçu pour les entreprises du bâtiment.</span></div>
   </footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu agrandi de l’interface Qylot" aria-hidden="true">
     <button class="lightbox-close" type="button" data-lightbox-close aria-label="Fermer">×</button>
-    <img src="assets/app/dashboard-full.jpg" alt="Aperçu agrandi de l’interface Qylot" id="lightbox-image" />
+    <img src="assets/app/dashboard-2000.webp" width="2360" height="1600" alt="Aperçu agrandi de l’interface Qylot" id="lightbox-image" />
   </div>
 
   <div class="demo-modal" id="demo" aria-hidden="true">
@@ -224,6 +269,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261208g"></script>
+  <script src="script.js?v=20261208i"></script>
 </body>
 </html>

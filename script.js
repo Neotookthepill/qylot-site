@@ -132,26 +132,53 @@ seeMore?.addEventListener('click', () => {
 const heroImage = document.getElementById('hero-screen-image');
 const heroTabs = Array.from(document.querySelectorAll('[data-hero-image]'));
 const heroSources = {
-  dashboard: { src: 'assets/app/dashboard-full.jpg', alt: 'Tableau de bord Qylot en thème clair' },
-  ventes: { src: 'assets/app/ventes-full.jpg', alt: 'Page Ventes Qylot en thème clair' },
-  commissions: { src: 'assets/app/commissions-full.jpg', alt: 'Page Commissions Qylot en thème clair' },
+  dashboard: { base: 'dashboard', alt: 'Tableau de bord Qylot en thème clair' },
+  ventes: { base: 'ventes', alt: 'Page Ventes Qylot en thème clair' },
+  commissions: { base: 'commissions', alt: 'Page Commissions Qylot en thème clair' },
 };
-heroTabs.forEach((tab) => tab.addEventListener('click', () => {
-  const data = heroSources[tab.dataset.heroImage];
+const setHeroSource = (key) => {
+  const data = heroSources[key];
   if (!heroImage || !data) return;
-  heroTabs.forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-  tab.classList.add('active'); tab.setAttribute('aria-selected','true');
-  heroImage.style.opacity = '0';
-  setTimeout(() => { heroImage.src = data.src; heroImage.alt = data.alt; heroImage.style.opacity = '1'; }, 140);
-}));
+  heroImage.src = `assets/app/${data.base}-1200.webp`;
+  heroImage.srcset = `assets/app/${data.base}-640.webp 640w, assets/app/${data.base}-1200.webp 1200w, assets/app/${data.base}-2000.webp 2000w`;
+  heroImage.alt = data.alt;
+  heroImage.dataset.full = `assets/app/${data.base}-2000.webp`;
+};
+heroTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => {
+    const data = heroSources[tab.dataset.heroImage];
+    if (!heroImage || !data) return;
+    heroTabs.forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+    tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+    heroImage.style.opacity = '0';
+    setTimeout(() => { setHeroSource(tab.dataset.heroImage); heroImage.style.opacity = '1'; }, 140);
+  });
+  tab.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const next = (index + (e.key === 'ArrowRight' ? 1 : -1) + heroTabs.length) % heroTabs.length;
+    heroTabs[next].click(); heroTabs[next].focus();
+  });
+});
 
 // Formulaire de démo
 const demoModal = document.getElementById('demo');
 const demoForm = document.getElementById('demo-form');
 const demoSuccess = document.getElementById('demo-success');
 const demoPlan = document.getElementById('demo-plan');
+let lastFocused = null;
+const focusable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const trapFocus = (event, container) => {
+  if (event.key !== 'Tab' || !container) return;
+  const items = [...container.querySelectorAll(focusable)].filter((el) => el.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+};
 const openDemo = (plan = '') => {
   if (!demoModal) return;
+  lastFocused = document.activeElement;
   demoModal.classList.add('open');
   demoModal.setAttribute('aria-hidden','false');
   if (demoPlan) demoPlan.value = plan;
@@ -159,16 +186,19 @@ const openDemo = (plan = '') => {
   setTimeout(() => demoForm?.querySelector('input')?.focus(), 80);
 };
 const closeDemo = () => {
-  demoModal?.classList.remove('open');
-  demoModal?.setAttribute('aria-hidden','true');
+  if (!demoModal?.classList.contains('open')) return;
+  demoModal.classList.remove('open');
+  demoModal.setAttribute('aria-hidden','true');
   document.body.style.overflow = '';
+  lastFocused?.focus?.();
 };
 document.querySelectorAll('[data-demo-open]').forEach((el) => el.addEventListener('click', (e) => {
   e.preventDefault();
   openDemo(el.dataset.plan || '');
 }));
 document.querySelectorAll('[data-demo-close]').forEach((el) => el.addEventListener('click', closeDemo));
-addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDemo(); });
+if (new URLSearchParams(location.search).has('demo')) setTimeout(() => openDemo(), 200);
+addEventListener('keydown', (e) => { if (e.key === 'Tab') trapFocus(e, demoModal); if (e.key === 'Escape') closeDemo(); });
 demoForm?.addEventListener('submit', (e) => {
   e.preventDefault();
   const data = new FormData(demoForm);
@@ -195,17 +225,21 @@ const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightbox-image');
 document.querySelector('[data-lightbox]')?.addEventListener('click', () => {
   if (!lightbox || !lightboxImage || !heroImage) return;
-  lightboxImage.src = heroImage.currentSrc || heroImage.src;
+  lastFocused = document.activeElement;
+  lightboxImage.src = heroImage.dataset.full || heroImage.src;
   lightboxImage.alt = heroImage.alt;
   lightbox.classList.add('open');
   lightbox.setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden';
+  setTimeout(() => lightbox.querySelector('[data-lightbox-close]')?.focus(), 30);
 });
 const closeLightbox = () => {
-  lightbox?.classList.remove('open');
-  lightbox?.setAttribute('aria-hidden','true');
+  if (!lightbox?.classList.contains('open')) return;
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden','true');
   document.body.style.overflow = '';
+  lastFocused?.focus?.();
 };
 document.querySelector('[data-lightbox-close]')?.addEventListener('click', closeLightbox);
 lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+addEventListener('keydown', (e) => { if (e.key === 'Tab') trapFocus(e, lightbox); if (e.key === 'Escape') closeLightbox(); });
