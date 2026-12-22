@@ -164,6 +164,7 @@ heroTabs.forEach((tab, index) => {
 // Formulaire de démo
 const demoModal = document.getElementById('demo');
 const demoForm = document.getElementById('demo-form');
+const DEMO_API = 'https://kylot-preview-api-qa.onrender.com/api/public/demo-request';
 const demoSuccess = document.getElementById('demo-success');
 const demoPlan = document.getElementById('demo-plan');
 let lastFocused = null;
@@ -199,24 +200,31 @@ document.querySelectorAll('[data-demo-open]').forEach((el) => el.addEventListene
 document.querySelectorAll('[data-demo-close]').forEach((el) => el.addEventListener('click', closeDemo));
 if (new URLSearchParams(location.search).has('demo')) setTimeout(() => openDemo(), 200);
 addEventListener('keydown', (e) => { if (e.key === 'Tab') trapFocus(e, demoModal); if (e.key === 'Escape') closeDemo(); });
-demoForm?.addEventListener('submit', (e) => {
+demoForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const data = new FormData(demoForm);
-  const subject = `Démo Qylot · ${data.get('company') || 'entreprise'}`;
-  const body = [
-    `Nom : ${data.get('name') || ''}`,
-    `Entreprise : ${data.get('company') || ''}`,
-    `Email : ${data.get('email') || ''}`,
-    `Téléphone : ${data.get('phone') || ''}`,
-    `Équipe : ${data.get('team') || ''}`,
-    `Métier : ${data.get('trade') || ''}`,
-    `Formule : ${data.get('plan') || 'à définir'}`,
-    '',
-    `Priorité : ${data.get('message') || ''}`,
-  ].join('\n');
-  location.href = `mailto:contact@qylot.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  demoForm.hidden = true;
-  if (demoSuccess) demoSuccess.hidden = false;
+  const errorEl = document.getElementById('demo-error');
+  const submit = demoForm.querySelector('button[type="submit"]');
+  if (errorEl) { errorEl.hidden = true; errorEl.textContent = ''; }
+  if (submit) { submit.disabled = true; submit.textContent = 'Envoi en cours…'; }
+  try {
+    const payload = Object.fromEntries(new FormData(demoForm).entries());
+    const res = await fetch(DEMO_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error((typeof err.detail === 'string' && err.detail) || 'La demande n’a pas pu être envoyée.');
+    }
+    demoForm.hidden = true;
+    if (demoSuccess) demoSuccess.hidden = false;
+    demoForm.reset();
+  } catch (err) {
+    if (errorEl) { errorEl.textContent = err.message || 'La demande n’a pas pu être envoyée. Réessayez.'; errorEl.hidden = false; }
+  } finally {
+    if (submit) { submit.disabled = false; submit.innerHTML = 'Demander ma démo <span aria-hidden="true">→</span>'; }
+  }
 });
 
 
