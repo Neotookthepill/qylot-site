@@ -749,3 +749,5 @@ h1 span{background-size:180% 100%;animation:gradientShift 7s ease-in-out infinit
 .video-credit a{color:#90a9c1;text-decoration:underline;text-underline-offset:2px}
 
 .hp-field{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+
+[hidden]{display:none!important}
