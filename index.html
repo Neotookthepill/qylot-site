@@ -194,6 +194,21 @@
     ];
     const img=document.getElementById('scene-image'),title=document.getElementById('scene-title'),text=document.getElementById('scene-text'),num=document.getElementById('scene-num'),stat=document.getElementById('scene-stat'),time=document.getElementById('scene-time');
     document.querySelectorAll('.scene-tab').forEach(btn=>btn.addEventListener('click',()=>{const s=scenes[+btn.dataset.scene];document.querySelectorAll('.scene-tab').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',String(b===btn));});img.style.opacity='0';setTimeout(()=>{img.src=s.image;img.alt=s.alt;img.style.opacity='1';},160);num.textContent=s.num;title.innerHTML=s.title;text.textContent=s.text;stat.textContent=s.stat;time.textContent=s.time;}));
+    const modules={
+      dashboard:['01 — PILOTER','Le matin, le CA, les alertes et les chantiers sont là. Un seul écran donne le tempo.','assets/app/dashboard-2000.webp','Tableau de bord Qylot'],
+      ventes:['02 — VENDRE','Une vente crée le chantier, la facture et la commission. Une seule saisie.','assets/app/ventes-2000.webp','Ventes Qylot'],
+      planning:['03 — PLANIFIER','Les équipes, les tâches, les jours et les absences tiennent dans un seul planning.','assets/app/modules/planning.png','Planning Qylot'],
+      chantiers:['04 — CHANTIERS','Du devis à l’encaissement : le chantier avance dans une seule vue.','assets/app/modules/chantiers.png','Chantiers Qylot'],
+      clients:['05 — CLIENTS','L’historique, les ventes, les photos et les échanges client au même endroit.','assets/app/modules/clients.png','Clients Qylot'],
+      prospection:['06 — PROSPECTION','Les prospects, leurs commissions, les paliers et le responsable dans la même boucle.','assets/app/modules/prospection.png','Prospection Qylot'],
+      commissions:['07 — COMMISSIONS','Ce qui est dû, ce qui est payé et ce qui reste à payer, sans tableur.','assets/app/commissions-2000.webp','Commissions Qylot'],
+      rapport:['08 — RAPPORTS','CA, commissions, marges et frais de structure : le mois se lit sans reconstituer cinq fichiers.','assets/app/modules/rapport.png','Rapport Qylot'],
+      stock:['09 — STOCK','Les besoins chantier, le stock disponible et les mouvements au même endroit.','assets/app/modules/stock.png','Stock Qylot'],
+      heures:['10 — ÉQUIPE','Les rôles, les absences, les heures sup et les accès restent sous contrôle.','assets/app/modules/heures.png','Équipe Qylot'],
+      progression:['11 — PROGRESSION','Où en est chaque commercial, chaque mois, chaque objectif.','assets/app/modules/progression.png','Progression Qylot']
+    };
+    const atlasImage=document.getElementById('atlas-image'),atlasKicker=document.getElementById('atlas-kicker'),atlasText=document.getElementById('atlas-text'),atlasCount=document.getElementById('atlas-count');
+    document.querySelectorAll('.module-btn').forEach(btn=>btn.addEventListener('click',()=>{const m=modules[btn.dataset.module];if(!m)return;document.querySelectorAll('.module-btn').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',String(b===btn));});atlasImage.style.opacity='0';setTimeout(()=>{atlasImage.src=m[2];atlasImage.alt=m[3];atlasImage.style.opacity='1';},150);atlasKicker.textContent=m[0];atlasText.textContent=m[1];atlasCount.textContent=String(Object.keys(modules).indexOf(btn.dataset.module)+1).padStart(2,'0')+' / 11';}));
     const reveals=document.querySelectorAll('[data-reveal]');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});reveals.forEach(e=>io.observe(e));}else reveals.forEach(e=>e.classList.add('in'));
     // Mobile menu: simple anchor toggle, no overlay library.
     document.querySelector('.menu-btn')?.addEventListener('click',()=>{const n=document.querySelector('.main-nav');if(!n)return;const open=n.classList.toggle('open');n.parentElement.querySelector('.menu-btn')?.setAttribute('aria-expanded',String(open));});
