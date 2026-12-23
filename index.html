@@ -567,6 +567,9 @@ footer .row button:hover{color:#a7cdff}
 #intro .instrument text{font-family:"Helvetica Neue",Arial,sans-serif}
 #intro .pitch .sceneCopy .maskLine>span,#intro .pitch .sceneCopy p{transform:none!important;opacity:1!important}
 #intro .sceneCopy,#intro .estate9{transition:none!important}
+.planAltGroup{grid-column:1/-1;display:grid;gap:4px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.planAlt{display:flex;justify-content:space-between;gap:10px;font-size:11px;line-height:1.35;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500}
+.planAlt b{color:var(--ink);font-weight:700}
 [hidden]{display:none!important}</style></head>
 <body><div id="stable" style="position:fixed;pointer-events:none;visibility:hidden;height:100svh;width:1px"></div><div id="meter" aria-hidden="true"></div>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -686,13 +689,13 @@ footer .row button:hover{color:#a7cdff}
 </article>
 </div><div class="between choicesFoot"><small>Exemple fictif · Les captures du logiciel présentent des données anonymisées distinctes.</small><a class="btn" href="#tarifs">Voir les tarifs <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#down"/></svg></a></div>
 </div></section>
-<section class="wrap pad" id="tarifs"><div class="kicker">Tarifs mensuels HT</div><h2>Combien de personnes<br>utiliseront Qylot ?</h2>
+<section class="wrap pad" id="tarifs"><div class="kicker">Tarifs HT</div><h2>Combien de personnes<br>utiliseront Qylot ?</h2>
 <div class="choose"><div class="adjust"><div class="between"><button id="minus" aria-label="Retirer une personne">−</button><b id="count">7 utilisateurs</b><button id="plus" aria-label="Ajouter une personne">+</button></div><input id="people" type="range" min="1" max="50" value="7" aria-label="Nombre d’utilisateurs"><div class="between fine"><span>1 personne</span><span>50 personnes</span></div></div>
 <div class="quote dark" aria-live="polite" ><div class="mono" id="planName"></div><strong id="total"></strong> HT / mois<div id="avg" class="fine"></div><div id="more" class="fine"></div></div></div>
-<div class="prices" role="group" aria-label="Comparer les formules"><button class="plan" aria-pressed="false"><b>Essentiel</b><span>1 à 3 utilisateurs</span><div><strong>59,99 €</strong> HT/mois</div><span>10 Go de photos</span><span class="sample"></span></button>
-<button class="plan" aria-pressed="true"><b>Équipe</b><span>4 à 8 utilisateurs</span><div><strong>99,99 €</strong> HT/mois</div><span>30 Go de photos</span><span class="sample"></span></button>
-<button class="plan" aria-pressed="false"><b>Entreprise</b><span>9 à 15 utilisateurs</span><div><strong>139,99 €</strong> HT/mois</div><span>100 Go de photos</span><span class="sample"></span></button></div>
-<div class="plansInfo"><div class="fine">Toutes les fonctionnalités sont incluses. Au-delà de 15 personnes, comptez 15 € HT par utilisateur supplémentaire et par mois.<br>Stockage supplémentaire de 25 Go pour 9 € HT/mois ou de 100 Go pour 29 € HT/mois. Mise en service sur devis.</div><a class="btn main" href="#demo">Demander une démo <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div></section>
+<div class="prices" role="group" aria-label="Comparer les formules"><button class="plan" aria-pressed="false"><b>Essentiel</b><span>1 à 3 utilisateurs</span><div><strong>69,99 €</strong> HT/mois</div><span>10 Go de photos</span><span class="sample"></span><span class="planAltGroup"><span class="planAlt"><span>Engagement 12 mois</span><b>64,99 €/mois</b></span><span class="planAlt"><span>Paiement annuel</span><b>59,99 €/mois · −14,3 %</b></span></span></button>
+<button class="plan" aria-pressed="true"><b>Équipe</b><span>4 à 8 utilisateurs</span><div><strong>109,99 €</strong> HT/mois</div><span>30 Go de photos</span><span class="sample"></span><span class="planAltGroup"><span class="planAlt"><span>Engagement 12 mois</span><b>99,99 €/mois</b></span><span class="planAlt"><span>Paiement annuel</span><b>94,99 €/mois · −13,6 %</b></span></span></button>
+<button class="plan" aria-pressed="false"><b>Entreprise</b><span>9 à 15 utilisateurs</span><div><strong>159,99 €</strong> HT/mois</div><span>100 Go de photos</span><span class="sample"></span><span class="planAltGroup"><span class="planAlt"><span>Engagement 12 mois</span><b>149,99 €/mois</b></span><span class="planAlt"><span>Paiement annuel</span><b>139,99 €/mois · −12,5 %</b></span></span></button></div>
+<div class="plansInfo"><div class="fine">Prix mensuels, engagement 12 mois ou paiement annuel. Toutes les fonctionnalités sont incluses. Au-delà de 15 personnes, comptez 15 € HT par utilisateur supplémentaire et par mois.<br>Stockage supplémentaire de 25 Go pour 9 € HT/mois ou de 100 Go pour 29 € HT/mois. Mise en service sur devis.</div><a class="btn main" href="#demo">Demander une démo <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div></section>
 <section class="wrap pad two faq" id="faq"><div><div class="kicker">Questions fréquentes</div><h2>Avant de démarrer.</h2></div>
 <div><details><summary>Comment se passe la démonstration ?</summary><p>Prévoyez 30 minutes. Choisissez un exemple de chantier et indiquez ce que vous souhaitez examiner, comme le planning, les règlements ou les commissions.</p></details><details><summary>Que peut faire mon équipe sur le terrain ?</summary><p>Les techniciens retrouvent leurs interventions, ajoutent des notes et rattachent les photos de la pose au dossier du chantier depuis leur téléphone.</p></details>
 <details><summary>Qui peut accéder aux informations ?</summary><p>Les rôles et les permissions permettent d’adapter les accès à chaque membre de l’équipe. Pendant la démo, précisez ce que le bureau, les commerciaux et les techniciens doivent pouvoir consulter.</p></details>
@@ -718,7 +721,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 document.addEventListener('click',e=>{if(!e.target.closest('header'))openNav(false)})
 const money=(n,d=0)=>n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})+' €'
 function margin(fee){return 8400-5860-fee}
-function price(n){const k=n<=3?0:n<=8?1:2;return [k,([5999,9999,13999][k]+1500*Math.max(0,n-15))/100]}
+function price(n){const k=n<=3?0:n<=8?1:2;return [k,([6999,10999,15999][k]+1500*Math.max(0,n-15))/100]}
 const fee=$('#fee'),slider=$('#slider')
 function updateCost(raw,typing=false){
  const n=Math.max(0,Math.min(3000,Math.round(Number(raw)||0))),m=margin(n)
