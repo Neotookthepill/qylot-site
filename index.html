@@ -598,6 +598,12 @@ footer .row button:hover{color:#a7cdff}
 .roleTags span{font-size:12px;color:#c4ddff;border:1px solid #9dc3ff36;border-radius:999px;padding:7px 11px;background:#ffffff08}
 .roleVisual{min-width:0}
 .roleVisual .softwareMock{margin-left:auto}
+.roleVisual .roleShot{margin:0 0 0 auto;width:100%;border-radius:16px;overflow:hidden;border:1px solid #ffffff2e;background:#f8fbff;box-shadow:0 30px 80px #020b1e88}
+.roleShot img{display:block;width:100%;height:auto}
+.phoneMock.actual{width:min(300px,100%);margin:auto;padding:8px;border-radius:38px;background:linear-gradient(145deg,#f4f8ff,#9db8e3);box-shadow:0 30px 80px #020b1e88;border:1px solid #ffffffaa}
+.phoneScreen.shot{padding:0;min-height:0;background:#071224;border-radius:29px;overflow:hidden}
+.phoneScreen.shot:before{display:none}
+.phoneScreen.shot img{display:block;width:100%;height:auto}
 /* Interfaces simulées */
 .phoneMock{width:min(312px,100%);margin:auto;padding:9px;border-radius:36px;background:linear-gradient(145deg,#eaf2ff,#90b0df);box-shadow:0 30px 80px #020b1e88;border:1px solid #ffffff88}
 .phoneScreen{background:#f8fbff;color:#112039;border-radius:28px;padding:15px 13px 14px;min-height:505px;position:relative;overflow:hidden}
@@ -776,15 +782,7 @@ footer .row button:hover{color:#a7cdff}
 <div class="roleTags"><span>Autonomie</span><span>Vue semaine</span><span>Terrain</span></div>
 </div>
 <div class="roleVisual">
-<div class="phoneMock" aria-hidden="true"><div class="phoneScreen">
-<div class="phoneStatus"><b>Qylot</b><span>Mardi 23</span></div>
-<div class="phoneTitle">Ma semaine</div>
-<div class="phoneWeek"><span>Lun<small>22</small></span><span class="now">Mar<small>23</small></span><span>Mer<small>24</small></span><span>Jeu<small>25</small></span><span>Ven<small>26</small></span><span>Sam<small>27</small></span><span>Dim<small>28</small></span></div>
-<div class="phoneTask now"><div class="phoneTaskTop"><span>08 h 30</span><b>Maison Morel</b></div><p>Rénovation électrique</p><small>13 rue de Flandre · Wattignies</small></div>
-<div class="phoneTask"><div class="phoneTaskTop"><span>11 h 00</span><b>Mme Delobelle</b></div><p>Remplacement du tableau</p><small>08/12/2026 · Seclin</small></div>
-<div class="phoneTask"><div class="phoneTaskTop"><span>14 h 30</span><b>M. Brongniart</b></div><p>Mise en sécurité</p><small>16/12/2026 · Carvin</small></div>
-<div class="phoneNote"><b>Note du chantier</b><span>Photo du tableau ajoutée · prête pour le bureau</span></div>
-</div></div>
+<div class="phoneMock actual"><div class="phoneScreen shot"><img src="assets/app/role-techniciens.webp" width="780" height="1688" alt="Capture de l’application Qylot : la journée d’un technicien sur mobile, avec ses interventions, son planning et son stock." loading="lazy" decoding="async"></div></div>
 </div>
 </article>
 
@@ -802,15 +800,7 @@ footer .row button:hover{color:#a7cdff}
 <div class="roleTags"><span>Suivi</span><span>Commissions</span><span>Performance</span></div>
 </div>
 <div class="roleVisual">
-<div class="softwareMock" aria-hidden="true">
-<div class="softwareBar"><i></i><i></i><i></i><b>Qylot · Espace commercial</b></div>
-<div class="softwareShell"><div class="softwareSide"><span>Q</span><span>V</span><span>C</span><span>€</span><span>+</span></div>
-<div class="softwareMain">
-<div class="softwareHead"><div><span class="mockKicker">Mon activité</span><b>Mes ventes</b></div><span class="mockPill">4 dossiers ouverts</span></div>
-<div class="softwareKpis"><div class="softwareKpi"><small>CA signé</small><strong>42 800 €</strong><span>Ce mois</span></div><div class="softwareKpi"><small>Commission du mois</small><strong>2 450 €</strong><span>À suivre</span></div><div class="softwareKpi"><small>Dossiers en cours</small><strong>4</strong><span>Mis à jour</span></div></div>
-<div class="softwareRows"><div class="softwareRow"><b>Maison Morel</b><span>Chantier en pose</span><span class="mockState">Suivi</span></div><div class="softwareRow"><b>Mme Delobelle</b><span>Tableau électrique</span><span class="mockState">Planifié</span></div><div class="softwareRow"><b>M. Brongniart</b><span>Mise en sécurité</span><span class="mockState warn">À relancer</span></div></div>
-</div></div>
-</div>
+<figure class="roleShot"><img src="assets/app/role-commerciaux.webp" width="1200" height="750" alt="Capture de l’application Qylot : le tableau de bord personnel d’un commercial, avec ses ventes, son objectif et ses commissions." loading="lazy" decoding="async"></figure>
 </div>
 </article>
 
@@ -828,15 +818,7 @@ footer .row button:hover{color:#a7cdff}
 <div class="roleTags"><span>Pipeline</span><span>Résultats</span><span>Coordination</span></div>
 </div>
 <div class="roleVisual">
-<div class="softwareMock" aria-hidden="true">
-<div class="softwareBar"><i></i><i></i><i></i><b>Qylot · Espace prospection</b></div>
-<div class="softwareShell"><div class="softwareSide"><span>Q</span><span>P</span><span>R</span><span>€</span><span>+</span></div>
-<div class="softwareMain">
-<div class="softwareHead"><div><span class="mockKicker">Mon suivi</span><b>Mes prospects</b></div><span class="mockPill">12 actifs</span></div>
-<div class="softwareKpis"><div class="softwareKpi"><small>Prospects actifs</small><strong>12</strong><span>Ce mois</span></div><div class="softwareKpi"><small>Rendez-vous</small><strong>3</strong><span>Cette semaine</span></div><div class="softwareKpi"><small>Commission</small><strong>400 €</strong><span>Suivi individuel</span></div></div>
-<div class="pipeline"><div class="pipeCol"><span class="mockKicker">À contacter</span><div class="pipeCard"><b>M. Caron</b><span>Tableau électrique · Seclin</span></div><div class="pipeCard"><b>Mme Queva</b><span>Mise en sécurité · Carvin</span></div></div><div class="pipeCol"><span class="mockKicker">Rendez-vous</span><div class="pipeCard"><b>Mme Delobelle</b><span>Jeudi 10 h 00</span></div><div class="pipeCard"><b>M. Brongniart</b><span>Vendredi 14 h 30</span></div></div><div class="pipeCol"><span class="mockKicker">Ventes</span><div class="pipeCard"><b>Maison Morel</b><span>Signée · commission suivie</span></div></div></div>
-</div></div>
-</div>
+<figure class="roleShot"><img src="assets/app/role-prospecteurs.webp" width="1200" height="750" alt="Capture de l’application Qylot : l’espace de prospection individuel, avec les clients, les ventes et les commissions du mois." loading="lazy" decoding="async"></figure>
 </div>
 </article>
 
@@ -854,15 +836,7 @@ footer .row button:hover{color:#a7cdff}
 <div class="roleTags"><span>Coordination</span><span>Planning</span><span>Encaissements</span></div>
 </div>
 <div class="roleVisual">
-<div class="softwareMock" aria-hidden="true">
-<div class="softwareBar"><i></i><i></i><i></i><b>Qylot · Coordination</b></div>
-<div class="softwareShell"><div class="softwareSide"><span>Q</span><span>D</span><span>P</span><span>€</span><span>+</span></div>
-<div class="softwareMain">
-<div class="softwareHead"><div><span class="mockKicker">Le bureau</span><b>Planning équipe</b></div><span class="mockPill">Cette semaine</span></div>
-<div class="softwareKpis"><div class="softwareKpi"><small>Chantiers à affecter</small><strong>3</strong><span>À traiter</span></div><div class="softwareKpi"><small>Règlements en attente</small><strong>2</strong><span>À suivre</span></div><div class="softwareKpi"><small>Équipes mobilisées</small><strong>4</strong><span>Planning</span></div></div>
-<div class="softwareRows"><div class="softwareRow"><b>Maison Morel</b><span>Équipe Nord · mercredi</span><span class="mockState">Affecté</span></div><div class="softwareRow"><b>Mme Delobelle</b><span>Équipe 2 · vendredi</span><span class="mockState warn">À confirmer</span></div><div class="softwareRow"><b>M. Brongniart</b><span>Équipe Sud · 14 h 30</span><span class="mockState">Planifié</span></div></div>
-</div></div>
-</div>
+<figure class="roleShot"><img src="assets/app/role-administration.webp" width="1200" height="750" alt="Capture de l’application Qylot : la liste des ventes et dossiers clients vue par l’administration, avec les statuts et règlements." loading="lazy" decoding="async"></figure>
 </div>
 </article>
 
@@ -880,16 +854,7 @@ footer .row button:hover{color:#a7cdff}
 <div class="roleTags"><span>Pilotage</span><span>Marge</span><span>Temps réel</span></div>
 </div>
 <div class="roleVisual">
-<div class="softwareMock" aria-hidden="true">
-<div class="softwareBar"><i></i><i></i><i></i><b>Qylot · Vue direction</b></div>
-<div class="softwareShell"><div class="softwareSide"><span>Q</span><span>CA</span><span>M</span><span>É</span><span>!</span></div>
-<div class="softwareMain">
-<div class="softwareHead"><div><span class="mockKicker">Cette semaine</span><b>Vue direction</b></div><span class="mockPill">Temps réel</span></div>
-<div class="softwareKpis"><div class="softwareKpi"><small>CA du mois</small><strong>186 027 €</strong><span>En cours</span></div><div class="softwareKpi"><small>Marge estimée</small><strong>24,5 %</strong><span>À suivre</span></div><div class="softwareKpi"><small>Équipe</small><strong>7</strong><span>Connectée</span></div></div>
-<div class="softwareChart"><span style="height:57%"></span><span style="height:72%"></span><span style="height:48%"></span><span style="height:86%"></span><span style="height:63%"></span><span style="height:94%"></span><span style="height:76%"></span><span style="height:68%"></span></div>
-<div class="softwareRows"><div class="softwareRow"><b>Bureau</b><span>2 règlements à relancer</span><span class="mockState warn">Action</span></div><div class="softwareRow"><b>Terrain</b><span>Équipe Nord · chantier prêt</span><span class="mockState">À l'heure</span></div></div>
-</div></div>
-</div>
+<figure class="roleShot"><img src="assets/app/role-dirigeants.webp" width="1200" height="750" alt="Capture de l’application Qylot : le tableau de bord de direction, avec le chiffre d’affaires, la marge, le classement commercial et les priorités." loading="lazy" decoding="async"></figure>
 </div>
 </article>
 </div>
